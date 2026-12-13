@@ -1,64 +1,137 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Water.DRIE Forecast Demo</title>
-  <style>
-    :root { --accent: #1a7f37; --ink: #1f2328; --muted: #59636e; --bg: #f6f8fa; --line: #d0d7de; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-    header { padding: 56px 24px 40px; background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%); border-bottom: 1px solid var(--line); }
-    main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
-    .hero { max-width: 1040px; margin: 0 auto; }
-    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 0; text-transform: uppercase; font-size: 13px; }
-    h1 { font-size: clamp(34px, 7vw, 72px); line-height: 0.95; margin: 10px 0 18px; letter-spacing: 0; }
-    .tagline { max-width: 760px; color: var(--muted); font-size: 20px; line-height: 1.5; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
-    a.button { color: #fff; background: var(--accent); padding: 12px 16px; text-decoration: none; border-radius: 8px; font-weight: 700; }
-    a.secondary { color: var(--accent); background: #fff; border: 1px solid var(--line); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    section, .widget { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
-    section h2, .widget h2 { margin: 0 0 10px; font-size: 20px; }
-    section p, .widget p { color: var(--muted); line-height: 1.55; }
-    .widget { margin-top: 18px; }
-    .score-grid, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-    button, input, select { font: inherit; }
-    button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 11px; cursor: pointer; }
-    input, select { width: 100%; margin: 8px 0 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
-    .cards div { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: #f6f8fa; font-weight: 700; }
-    .artifact { position: relative; height: 240px; border-radius: 8px; background: radial-gradient(circle at center, #fff, #eef4ff); border: 1px solid var(--line); overflow: hidden; }
-    .artifact span { position: absolute; width: 120px; height: 92px; border: 3px solid var(--accent); border-radius: 42% 58% 46% 54%; opacity: .82; }
-    .artifact span:nth-child(1) { left: 28%; top: 34%; transform: rotate(-12deg); }
-    .artifact span:nth-child(2) { left: 42%; top: 28%; transform: rotate(21deg); }
-    .artifact span:nth-child(3) { left: 36%; top: 48%; transform: rotate(6deg); }
-    pre { overflow: auto; background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px; }
-    .terminal { background: #0d1117; color: #7ee787; }
-    .terminal p { color: #7ee787; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-    footer { color: var(--muted); font-size: 13px; margin-top: 28px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water.DRIE: dry-up model audit</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#f6f8fa; --dry:#bc4c00; --wet:#0969da; --bad:#cf222e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1000px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:30px; margin:0 0 6px; } h2 { font-size:20px; margin:0 0 8px; }
+  p { color:var(--muted); margin:6px 0 12px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin-top:16px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .kpi { border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .kpi b { display:block; font-size:26px; } .kpi span { color:var(--muted); font-size:14px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:760px){ .row { grid-template-columns:1fr; } }
+  label { display:block; font-size:14px; margin-top:8px; } input[type=range] { width:100%; }
+  .out { display:grid; grid-template-columns:1fr auto; gap:6px 12px; font-size:15px; }
+  .tag { font-weight:700; } .dry { color:var(--dry); } .wet { color:var(--wet); } .bad { color:var(--bad); }
+  canvas { width:100%; max-width:420px; aspect-ratio:1; border:1px solid var(--line); border-radius:6px; image-rendering:pixelated; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td,th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  pre { background:#0d1117; color:#e6edf3; padding:12px; border-radius:6px; overflow:auto; font-size:13px; }
+  .legend span { display:inline-block; width:12px; height:12px; vertical-align:middle; margin:0 4px 0 12px; border-radius:2px; }
+</style>
 </head>
 <body>
-  <header>
-    <div class="hero">
-      <div class="eyebrow">Live project surface</div>
-      <h1>Water.DRIE Forecast Demo</h1>
-      <p class="tagline">Water-quality prediction with Streamlit experiments, preprocessing, and time-series modeling.</p>
-      <div class="actions">
-        <a class="button" href="https://github.com/Siddhantdamre/Water.DRIE">View repository</a>
-        <a class="button secondary" href="https://github.com/Siddhantdamre">GitHub profile</a>
+<main>
+  <h1>Water.DRIE: what the dry-up model actually learned</h1>
+  <p>The labels in this project are synthetic: a water body is "drying up" when rainfall &lt; 30 mm, evaporation &gt; 3 mm and soil moisture &lt; 0.4. Because the rule is known, every model can be graded against it on fresh points, not only on a 200-row test split. All numbers below come from <code>docs/results.json</code>, written by <code>python bench.py</code>.</p>
+
+  <section>
+    <h2>Headline</h2>
+    <div class="kpis" id="kpis"><div class="kpi"><span>loading results.json...</span></div></div>
+  </section>
+
+  <section>
+    <h2>Try it: true rule vs logistic regression vs depth-3 tree</h2>
+    <div class="row">
+      <div>
+        <label>Rainfall (mm): <b id="v0"></b><input id="s0" type="range" min="0" max="100" step="0.5" value="20"></label>
+        <label>Temperature (°C): <b id="v1"></b><input id="s1" type="range" min="10" max="40" step="0.5" value="25"></label>
+        <label>Evaporation (mm): <b id="v2"></b><input id="s2" type="range" min="0" max="10" step="0.1" value="4"></label>
+        <label>Soil moisture (0-1): <b id="v3"></b><input id="s3" type="range" min="0" max="1" step="0.01" value="0.3"></label>
+        <label>NDWI (0-1): <b id="v4"></b><input id="s4" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+        <div class="out" style="margin-top:14px">
+          <span>True rule (how labels were made)</span><span id="oTrue" class="tag"></span>
+          <span>Logistic regression (the script's classifier)</span><span id="oLr" class="tag"></span>
+          <span>Depth-3 decision tree</span><span id="oTree" class="tag"></span>
+        </div>
+      </div>
+      <div>
+        <canvas id="map" width="200" height="200"></canvas>
+        <p class="legend">x: rainfall 0-100 mm, y: soil moisture 0-1, other inputs from the sliders.<br>
+          <span style="background:#ffd8b5"></span>dry, both agree <span style="background:#ddf4ff"></span>not dry, both agree <span style="background:var(--bad)"></span>logistic regression disagrees with the rule <span style="background:#000"></span>your point</p>
       </div>
     </div>
-  </header>
-  <main>
-    <div class="grid"><section><h2>Novelty</h2><p>Applies lightweight forecasting to public-health oriented water-quality signals.</p></section>
-<section><h2>Demo</h2><p>Explore sample pH, turbidity, and quality predictions.</p></section>
-<section><h2>Next Upgrade</h2><p>Deploy the real Streamlit model with sample data.</p></section></div>
-    
-        <div class="widget"><h2>Water Quality Snapshot</h2><div class="cards"><div>pH 7.1</div><div>Turbidity 4.2 NTU</div><div>Risk Low</div></div></div>
-    <footer>Generated demo surface on 2026-05-14. Replace this with the full deployed app as the project matures.</footer>
-  </main>
+  </section>
+
+  <section>
+    <h2>All results</h2>
+    <table id="tbl"><tbody></tbody></table>
+    <p>Tree learned (it rediscovers the thresholds 30 / 0.4 / 3 from the SMOTE-balanced training rows):</p>
+    <pre id="rules"></pre>
+  </section>
+
+  <section>
+    <h2>Limitations</h2>
+    <p>Everything here is synthetic. The data comes from uniform random draws and the labels from a fixed rule, so a perfect score shows that the pipeline works, not that it predicts real droughts. The regression target, which the app labels "days to dry up", is <code>rainfall / (evaporation + 1) × (1 + soil moisture)</code>; it has no time unit. Temperature and NDWI play no part in either label. Real water-balance or satellite data would be the next step.</p>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const pct = (x) => (100 * x).toFixed(1) + "%";
+const trueDry = (x) => x[0] < 30 && x[2] > 3 && x[3] < 0.4;
+let M = null;
+function lrProb(x) {
+  let z = M.lr.intercept;
+  for (let i = 0; i < 5; i++) z += M.lr.coef[i] * (x[i] - M.lr.mean[i]) / M.lr.scale[i];
+  return 1 / (1 + Math.exp(-z));
+}
+function treeDry(x) {
+  const t = M.tree; let n = 0;
+  while (t.left[n] !== -1) n = x[t.feature[n]] <= t.threshold[n] ? t.left[n] : t.right[n];
+  const v = t.value[n]; return v[1] > v[0];
+}
+const word = (d) => d ? '<span class="dry">dry</span>' : '<span class="wet">not dry</span>';
+function read() { return [0,1,2,3,4].map(i => +$("s" + i).value); }
+function draw() {
+  const x = read();
+  [0,1,2,3,4].forEach(i => $("v" + i).textContent = x[i]);
+  if (!M) return;
+  const p = lrProb(x), t = trueDry(x);
+  $("oTrue").innerHTML = word(t);
+  $("oLr").innerHTML = word(p >= 0.5) + ` (p=${p.toFixed(2)})` + ((p >= 0.5) !== t ? ' <span class="bad">wrong</span>' : "");
+  $("oTree").innerHTML = word(treeDry(x)) + (treeDry(x) !== t ? ' <span class="bad">wrong</span>' : "");
+  const c = $("map"), g = c.getContext("2d"), W = c.width, img = g.createImageData(W, W);
+  for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+    const q = x.slice(); q[0] = (i + 0.5) / W * 100; q[3] = 1 - (j + 0.5) / W;
+    const tr = trueDry(q), lr = lrProb(q) >= 0.5;
+    const col = tr !== lr ? [207,34,46] : tr ? [255,216,181] : [221,244,255];
+    img.data.set([...col, 255], 4 * (j * W + i));
+  }
+  g.putImageData(img, 0, 0);
+  g.fillStyle = "#000"; g.beginPath(); g.arc(x[0] / 100 * W, (1 - x[3]) * W, 4, 0, 7); g.fill();
+}
+for (let i = 0; i < 5; i++) $("s" + i).addEventListener("input", draw);
+draw();
+Promise.all([fetch("model.json").then(r => r.json()), fetch("results.json").then(r => r.json())])
+  .then(([m, R]) => {
+    M = m; draw();
+    const reg = R.regression, cls = R.classification, al = R.alignment_check;
+    $("kpis").innerHTML = [
+      [pct(reg.misaligned_training_rows), "of the time-to-dry model's training rows carry another row's label (SMOTE + np.repeat)"],
+      [`${reg.script_test_r2.toFixed(2)} → ${reg.fixed_test_r2.toFixed(2)}`, "test R² of the time-to-dry model, as written → labels re-aligned"],
+      [`p = ${al.script_training_pairs.p_value.toFixed(2)}`, "the script's training pairs vs 19 shuffled-label copies: no better than shuffled"],
+      [`${pct(cls.lr_on_grid.accuracy)} → ${pct(cls.tree_on_grid.accuracy)}`, `agreement with the true rule on ${R.grid_points.toLocaleString()} fresh points: logistic regression → depth-3 tree (always "not dry" scores ${pct(cls.always_wet_on_grid.accuracy)})`],
+    ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    const rows = [
+      ["Time-to-dry model, as written: test R²", reg.script_test_r2.toFixed(3)],
+      ["Time-to-dry model, labels re-aligned: test R² / fresh-point R²", `${reg.fixed_test_r2.toFixed(3)} / ${reg.fixed_grid_r2.toFixed(3)}`],
+      ["Alignment check, script's pairs: CV R² vs best shuffled", `${al.script_training_pairs.observed_r2.toFixed(3)} vs ${al.script_training_pairs.null_r2_max.toFixed(3)} (p=${al.script_training_pairs.p_value.toFixed(2)})`],
+      ["Alignment check, re-aligned pairs: CV R² vs best shuffled", `${al.fixed_training_pairs.observed_r2.toFixed(3)} vs ${al.fixed_training_pairs.null_r2_max.toFixed(3)} (p=${al.fixed_training_pairs.p_value.toFixed(2)}, the minimum possible with 19 shuffles)`],
+      ["Logistic regression, report the app shows (its own SMOTE training rows): accuracy", pct(cls.script_report_on_training_rows.accuracy)],
+      ["Logistic regression, test split: accuracy / balanced accuracy / dry recall", `${pct(cls.script_lr_on_test.accuracy)} / ${pct(cls.script_lr_on_test.balanced_accuracy)} / ${pct(cls.script_lr_on_test.recall_dry)}`],
+      ["Logistic regression, fresh points: accuracy / balanced accuracy / dry recall", `${pct(cls.lr_on_grid.accuracy)} / ${pct(cls.lr_on_grid.balanced_accuracy)} / ${pct(cls.lr_on_grid.recall_dry)}`],
+      ["Depth-3 tree, fresh points: accuracy / balanced accuracy / dry recall", `${pct(cls.tree_on_grid.accuracy)} / ${pct(cls.tree_on_grid.balanced_accuracy)} / ${pct(cls.tree_on_grid.recall_dry)}`],
+      ['Always "not dry", fresh points: accuracy / balanced accuracy', `${pct(cls.always_wet_on_grid.accuracy)} / ${pct(cls.always_wet_on_grid.balanced_accuracy)}`],
+    ];
+    $("tbl").querySelector("tbody").innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+    $("rules").textContent = cls.tree_rules;
+  })
+  .catch(() => { $("kpis").innerHTML = '<div class="kpi"><span>Could not load results.json. Serve the folder: <code>python -m http.server -d docs 8000</code></span></div>'; });
+</script>
 </body>
 </html>
