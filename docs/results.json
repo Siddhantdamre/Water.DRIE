@@ -1,0 +1,59 @@
+{
+ "n_rows": 1000,
+ "test_rows": 200,
+ "dry_rate": 0.096,
+ "grid_points": 200000,
+ "regression": {
+  "misaligned_training_rows": 0.9993074792243767,
+  "script_test_r2": -0.20265187885341995,
+  "fixed_test_r2": 0.9320303399562073,
+  "fixed_grid_r2": 0.9514442805372815
+ },
+ "alignment_check": {
+  "script_training_pairs": {
+   "observed_r2": -0.1308235075605563,
+   "null_r2_max": -0.11640256252257901,
+   "null_r2_mean": -0.16404529629113015,
+   "p_value": 0.1
+  },
+  "fixed_training_pairs": {
+   "observed_r2": 0.9552013619048326,
+   "null_r2_max": -0.08463543310513628,
+   "null_r2_mean": -0.14693550957832802,
+   "p_value": 0.05
+  }
+ },
+ "classification": {
+  "script_report_on_training_rows": {
+   "accuracy": 0.9425207756232687,
+   "balanced_accuracy": 0.9425207756232687,
+   "recall_dry": 0.9626038781163435
+  },
+  "script_lr_on_test": {
+   "accuracy": 0.935,
+   "balanced_accuracy": 0.9392551892551892,
+   "recall_dry": 0.9444444444444444
+  },
+  "lr_on_grid": {
+   "accuracy": 0.924315,
+   "balanced_accuracy": 0.9266358677957703,
+   "recall_dry": 0.929418849744053
+  },
+  "tree_on_test": {
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "recall_dry": 1.0
+  },
+  "tree_on_grid": {
+   "accuracy": 0.99802,
+   "balanced_accuracy": 0.9911703921483781,
+   "recall_dry": 0.9829569406805179
+  },
+  "tree_rules": "|--- rainfall_mm <= 29.340\n|   |--- soil_moisture <= 0.399\n|   |   |--- evaporation_rate_mm <= 3.039\n|   |   |   |--- class: 0\n|   |   |--- evaporation_rate_mm >  3.039\n|   |   |   |--- class: 1\n|   |--- soil_moisture >  0.399\n|   |   |--- class: 0\n|--- rainfall_mm >  29.340\n|   |--- rainfall_mm <= 29.900\n|   |   |--- soil_moisture <= 0.286\n|   |   |   |--- class: 1\n|   |   |--- soil_moisture >  0.286\n|   |   |   |--- class: 0\n|   |--- rainfall_mm >  29.900\n|   |   |--- class: 0\n",
+  "always_wet_on_grid": {
+   "accuracy": 0.916975,
+   "balanced_accuracy": 0.5,
+   "recall_dry": 0.0
+  }
+ }
+}
