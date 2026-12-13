@@ -1,0 +1,31 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: results reproduce
+        run: |
+          cp docs/results.json /tmp/committed.json
+          python bench.py > /dev/null
+          python - <<'PY'
+          import json
+          a = json.load(open("/tmp/committed.json")); b = json.load(open("docs/results.json"))
+          for k in ("regression", "classification"):
+              for m, v in a[k].items():
+                  if isinstance(v, dict):
+                      for kk, x in v.items():
+                          assert abs(x - b[k][m][kk]) < 0.02, (k, m, kk, x, b[k][m][kk])
+                  elif isinstance(v, float):
+                      assert abs(v - b[k][m]) < 0.02, (k, m, v, b[k][m])
+          print("results.json reproduces")
+          PY
