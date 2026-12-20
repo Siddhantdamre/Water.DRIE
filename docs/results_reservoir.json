@@ -1,0 +1,516 @@
+{
+  "california": {
+    "reservoirs": {
+      "SHA": "Shasta",
+      "ORO": "Oroville",
+      "CLE": "Trinity (Clair Engle)",
+      "NML": "New Melones",
+      "SNL": "San Luis",
+      "DNP": "Don Pedro",
+      "EXC": "McClure (Exchequer)",
+      "FOL": "Folsom",
+      "PNF": "Pine Flat",
+      "BUL": "New Bullards Bar",
+      "CMN": "Camanche",
+      "MIL": "Millerton"
+    },
+    "threshold": "30% of capacity",
+    "calibration_years": "1996-2009",
+    "test_years": "2010-2026",
+    "spread_factor": 0.75,
+    "spread_factor_calibration_brier": {
+      "0.5": 0.0193,
+      "0.75": 0.0188,
+      "1.0": 0.0198
+    },
+    "results": {
+      "30d": {
+        "cases": 9544,
+        "events": 212,
+        "base_rate": 0.022212908633696564,
+        "analog": {
+          "brier": 0.0115,
+          "brier_skill_vs_base_rate": 0.472,
+          "hit_rate": 0.745,
+          "false_alarm_ratio": 0.38,
+          "warnings": 255
+        },
+        "climatology": {
+          "brier": 0.0161,
+          "brier_skill_vs_base_rate": 0.257,
+          "hit_rate": 0.689,
+          "false_alarm_ratio": 0.376,
+          "warnings": 234
+        },
+        "trend": {
+          "brier": 0.022,
+          "brier_skill_vs_base_rate": -0.013,
+          "hit_rate": 0.778,
+          "false_alarm_ratio": 0.497,
+          "warnings": 328
+        },
+        "analog_calibrated": {
+          "brier": 0.0111,
+          "brier_skill_vs_base_rate": 0.489,
+          "hit_rate": 0.608,
+          "false_alarm_ratio": 0.314,
+          "warnings": 188
+        },
+        "analog_reliability": [
+          {
+            "p": "0.0-0.1",
+            "n": 9265,
+            "mean_forecast": 0.001,
+            "observed": 0.005
+          },
+          {
+            "p": "0.1-0.3",
+            "n": 46,
+            "mean_forecast": 0.217,
+            "observed": 0.478
+          },
+          {
+            "p": "0.3-0.5",
+            "n": 45,
+            "mean_forecast": 0.41,
+            "observed": 0.4
+          },
+          {
+            "p": "0.5-0.7",
+            "n": 50,
+            "mean_forecast": 0.576,
+            "observed": 0.52
+          },
+          {
+            "p": "0.7-0.9",
+            "n": 138,
+            "mean_forecast": 0.856,
+            "observed": 0.746
+          }
+        ]
+      },
+      "60d": {
+        "cases": 9500,
+        "events": 419,
+        "base_rate": 0.04410526315789474,
+        "analog": {
+          "brier": 0.0226,
+          "brier_skill_vs_base_rate": 0.463,
+          "hit_rate": 0.706,
+          "false_alarm_ratio": 0.361,
+          "warnings": 463
+        },
+        "climatology": {
+          "brier": 0.0308,
+          "brier_skill_vs_base_rate": 0.268,
+          "hit_rate": 0.649,
+          "false_alarm_ratio": 0.349,
+          "warnings": 418
+        },
+        "trend": {
+          "brier": 0.0635,
+          "brier_skill_vs_base_rate": -0.506,
+          "hit_rate": 0.723,
+          "false_alarm_ratio": 0.616,
+          "warnings": 790
+        },
+        "analog_calibrated": {
+          "brier": 0.0213,
+          "brier_skill_vs_base_rate": 0.494,
+          "hit_rate": 0.554,
+          "false_alarm_ratio": 0.277,
+          "warnings": 321
+        },
+        "analog_reliability": [
+          {
+            "p": "0.0-0.1",
+            "n": 8861,
+            "mean_forecast": 0.003,
+            "observed": 0.007
+          },
+          {
+            "p": "0.1-0.3",
+            "n": 176,
+            "mean_forecast": 0.171,
+            "observed": 0.358
+          },
+          {
+            "p": "0.3-0.5",
+            "n": 142,
+            "mean_forecast": 0.398,
+            "observed": 0.451
+          },
+          {
+            "p": "0.5-0.7",
+            "n": 63,
+            "mean_forecast": 0.685,
+            "observed": 0.524
+          },
+          {
+            "p": "0.7-0.9",
+            "n": 258,
+            "mean_forecast": 0.83,
+            "observed": 0.771
+          }
+        ]
+      },
+      "90d": {
+        "cases": 9445,
+        "events": 623,
+        "base_rate": 0.06596082583377448,
+        "analog": {
+          "brier": 0.0333,
+          "brier_skill_vs_base_rate": 0.46,
+          "hit_rate": 0.693,
+          "false_alarm_ratio": 0.331,
+          "warnings": 646
+        },
+        "climatology": {
+          "brier": 0.0426,
+          "brier_skill_vs_base_rate": 0.309,
+          "hit_rate": 0.642,
+          "false_alarm_ratio": 0.309,
+          "warnings": 579
+        },
+        "trend": {
+          "brier": 0.1077,
+          "brier_skill_vs_base_rate": -0.748,
+          "hit_rate": 0.652,
+          "false_alarm_ratio": 0.663,
+          "warnings": 1206
+        },
+        "analog_calibrated": {
+          "brier": 0.0315,
+          "brier_skill_vs_base_rate": 0.489,
+          "hit_rate": 0.544,
+          "false_alarm_ratio": 0.248,
+          "warnings": 451
+        },
+        "analog_reliability": [
+          {
+            "p": "0.0-0.1",
+            "n": 8637,
+            "mean_forecast": 0.007,
+            "observed": 0.016
+          },
+          {
+            "p": "0.1-0.3",
+            "n": 145,
+            "mean_forecast": 0.236,
+            "observed": 0.359
+          },
+          {
+            "p": "0.3-0.5",
+            "n": 212,
+            "mean_forecast": 0.418,
+            "observed": 0.462
+          },
+          {
+            "p": "0.5-0.7",
+            "n": 65,
+            "mean_forecast": 0.6,
+            "observed": 0.662
+          },
+          {
+            "p": "0.7-0.9",
+            "n": 386,
+            "mean_forecast": 0.833,
+            "observed": 0.767
+          }
+        ]
+      }
+    }
+  },
+  "oroville_2021": {
+    "event": "Hyatt Powerplant taken offline for low lake level, 2021-08-05 (first time ever)",
+    "threshold_ft": 641.39,
+    "warning_lead_days": {
+      "analog_90d": {
+        "days": 62,
+        "from": "2021-06-04"
+      },
+      "analog_180d": {
+        "days": 99,
+        "from": "2021-04-28"
+      },
+      "climatology_90d": {
+        "days": 60,
+        "from": "2021-06-06"
+      },
+      "climatology_180d": {
+        "days": 90,
+        "from": "2021-05-07"
+      },
+      "trend_90d": {
+        "days": 54,
+        "from": "2021-06-12"
+      },
+      "trend_180d": {
+        "days": 76,
+        "from": "2021-05-21"
+      }
+    }
+  },
+  "india_2024": {
+    "issued_2024-03-28": {
+      "issue": "2024-03-28",
+      "target": "2024-05-30",
+      "weeks": 9,
+      "reservoirs": 139,
+      "events": 9,
+      "calibration": {
+        "window": "2024-01-25 -> 2024-03-28",
+        "mae_pct_points": {
+          "trend": 13.94,
+          "normal": 6.35
+        },
+        "point_forecast_used": "normal"
+      },
+      "cwc_flag": {
+        "brier": 0.1295,
+        "brier_skill_vs_base_rate": -1.138,
+        "caught": 5,
+        "of": 9,
+        "warnings": 19,
+        "false_warnings": 14
+      },
+      "trend": {
+        "brier": 0.2086,
+        "brier_skill_vs_base_rate": -2.445,
+        "caught": 4,
+        "of": 9,
+        "warnings": 28,
+        "false_warnings": 24
+      },
+      "normal": {
+        "brier": 0.0504,
+        "brier_skill_vs_base_rate": 0.168,
+        "caught": 3,
+        "of": 9,
+        "warnings": 4,
+        "false_warnings": 1
+      },
+      "water_drie": {
+        "brier": 0.0476,
+        "brier_skill_vs_base_rate": 0.214,
+        "caught": 3,
+        "of": 9,
+        "warnings": 4,
+        "false_warnings": 1
+      },
+      "events_list": [
+        {
+          "name": "ALMATTI",
+          "now_pct": 20.5,
+          "actual_pct": 3.6,
+          "p_water_drie": 0.227,
+          "cwc_flag": false,
+          "trend": false,
+          "normal": false
+        },
+        {
+          "name": "DIMBHE DAM",
+          "now_pct": 40.1,
+          "actual_pct": 4.0,
+          "p_water_drie": 0.227,
+          "cwc_flag": false,
+          "trend": true,
+          "normal": false
+        },
+        {
+          "name": "JAYAKWADI(PAITHAN)",
+          "now_pct": 22.0,
+          "actual_pct": 4.8,
+          "p_water_drie": 0.22,
+          "cwc_flag": true,
+          "trend": false,
+          "normal": false
+        },
+        {
+          "name": "KANDALERU",
+          "now_pct": 5.5,
+          "actual_pct": 4.0,
+          "p_water_drie": 0.647,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": true
+        },
+        {
+          "name": "MACHCHHU-II",
+          "now_pct": 35.2,
+          "actual_pct": 3.3,
+          "p_water_drie": 0.02,
+          "cwc_flag": false,
+          "trend": false,
+          "normal": false
+        },
+        {
+          "name": "MANIKDOH",
+          "now_pct": 8.7,
+          "actual_pct": 2.1,
+          "p_water_drie": 0.72,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": true
+        },
+        {
+          "name": "NANAK SAGAR",
+          "now_pct": 30.1,
+          "actual_pct": 0.0,
+          "p_water_drie": 0.667,
+          "cwc_flag": false,
+          "trend": false,
+          "normal": true
+        },
+        {
+          "name": "NARAYANPUR",
+          "now_pct": 10.3,
+          "actual_pct": 2.8,
+          "p_water_drie": 0.367,
+          "cwc_flag": true,
+          "trend": false,
+          "normal": false
+        },
+        {
+          "name": "URMODI",
+          "now_pct": 19.0,
+          "actual_pct": 4.8,
+          "p_water_drie": 0.133,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": false
+        }
+      ],
+      "top_false_alarms": [
+        {
+          "name": "TEHRI",
+          "now_pct": 21.9,
+          "actual_pct": 5.3,
+          "p_water_drie": 0.647
+        }
+      ]
+    },
+    "issued_2024-03-07": {
+      "issue": "2024-03-07",
+      "target": "2024-05-09",
+      "weeks": 9,
+      "reservoirs": 142,
+      "events": 8,
+      "calibration": {
+        "window": "2024-01-04 -> 2024-03-07",
+        "mae_pct_points": {
+          "trend": 19.26,
+          "normal": 7.19
+        },
+        "point_forecast_used": "normal"
+      },
+      "cwc_flag": {
+        "brier": 0.0915,
+        "brier_skill_vs_base_rate": -0.722,
+        "caught": 6,
+        "of": 8,
+        "warnings": 17,
+        "false_warnings": 11
+      },
+      "trend": {
+        "brier": 0.162,
+        "brier_skill_vs_base_rate": -2.047,
+        "caught": 6,
+        "of": 8,
+        "warnings": 27,
+        "false_warnings": 21
+      },
+      "normal": {
+        "brier": 0.0423,
+        "brier_skill_vs_base_rate": 0.205,
+        "caught": 2,
+        "of": 8,
+        "warnings": 2,
+        "false_warnings": 0
+      },
+      "water_drie": {
+        "brier": 0.0291,
+        "brier_skill_vs_base_rate": 0.453,
+        "caught": 2,
+        "of": 8,
+        "warnings": 2,
+        "false_warnings": 0
+      },
+      "events_list": [
+        {
+          "name": "CHANDAN DAM",
+          "now_pct": 7.1,
+          "actual_pct": 0.0,
+          "p_water_drie": 0.233,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": false
+        },
+        {
+          "name": "KADDAM (K.N.R.)",
+          "now_pct": 5.8,
+          "actual_pct": 0.0,
+          "p_water_drie": 0.76,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": true
+        },
+        {
+          "name": "KANDALERU",
+          "now_pct": 7.6,
+          "actual_pct": 4.0,
+          "p_water_drie": 0.307,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": false
+        },
+        {
+          "name": "MANIKDOH",
+          "now_pct": 30.9,
+          "actual_pct": 2.8,
+          "p_water_drie": 0.327,
+          "cwc_flag": false,
+          "trend": false,
+          "normal": false
+        },
+        {
+          "name": "NANAK SAGAR",
+          "now_pct": 30.1,
+          "actual_pct": 2.3,
+          "p_water_drie": 0.3,
+          "cwc_flag": false,
+          "trend": false,
+          "normal": false
+        },
+        {
+          "name": "NARAYANPUR",
+          "now_pct": 10.4,
+          "actual_pct": 3.1,
+          "p_water_drie": 0.433,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": false
+        },
+        {
+          "name": "SOMASILA",
+          "now_pct": 10.1,
+          "actual_pct": 0.9,
+          "p_water_drie": 0.32,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": false
+        },
+        {
+          "name": "TUNGABHADRA",
+          "now_pct": 6.7,
+          "actual_pct": 3.0,
+          "p_water_drie": 0.673,
+          "cwc_flag": true,
+          "trend": true,
+          "normal": true
+        }
+      ],
+      "top_false_alarms": []
+    }
+  }
+}
