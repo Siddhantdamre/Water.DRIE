@@ -23,7 +23,7 @@ CWC = "https://cwc.gov.in/sites/default/files/{f}"
 def _get(url: str, dest: Path) -> None:
     if dest.exists() and dest.stat().st_size > 10_000:
         return
-    req = urllib.request.Request(url, headers={"User-Agent": "Water.DRIE research"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     dest.write_bytes(urllib.request.urlopen(req, timeout=120).read())
 
 

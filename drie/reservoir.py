@@ -58,9 +58,6 @@ def load_cdec(path: str | Path) -> tuple[int, np.ndarray]:
     if isn.any():
         good = ~isn
         interp = np.interp(idx, idx[good], x[good])
-        run = 0
-        for i in range(len(x)):
-            run = run + 1 if isn[i] else 0
         # mark long gaps
         gap_len = np.zeros(len(x), int)
         i = 0
@@ -108,6 +105,26 @@ def despike(x: np.ndarray, cap: float, tol: float = 0.05, half: int = 3) -> np.n
     return out
 
 
+def causal(x: np.ndarray, cap: float | None, tol: float = 0.05, max_hold: int = 7) -> np.ndarray:
+    """Clean a series using only the past: drop a reading that jumps more than tol*capacity from the
+    median of the last three, then carry the last good value forward for at most a week."""
+    out = np.full(len(x), np.nan)
+    last, age = math.nan, max_hold + 1
+    for i, v in enumerate(x):
+        ok = not math.isnan(v)
+        if ok and cap:
+            w = x[max(0, i - 2): i + 1]
+            w = w[~np.isnan(w)]
+            ok = len(w) < 3 or abs(v - np.median(w)) <= tol * cap
+        if ok:
+            last, age = v, 0
+        else:
+            age += 1
+        if age <= max_hold:
+            out[i] = last
+    return out
+
+
 class Series:
     def __init__(self, d0: int, x: np.ndarray, cap: float | None = None):
         x = x.copy()
@@ -117,6 +134,15 @@ class Series:
         if cap:
             x[x < 0.005 * cap] = np.nan                  # a near-empty reading on these dams is a logger glitch
         self.d0, self.x = d0, (despike(x, cap) if cap else x)
+        self.live = causal(x, cap)      # what an operator could have known on each day
+
+    def live_at(self, ordinal: int) -> float:
+        i = ordinal - self.d0
+        return float(self.live[i]) if 0 <= i < len(self.live) else math.nan
+
+    def live_window(self, start: int, n: int) -> np.ndarray:
+        i = start - self.d0
+        return self.live[i:i + n] if i >= 0 and i + n <= len(self.live) else np.full(n, np.nan)
 
     def at(self, ordinal: int) -> float:
         i = ordinal - self.d0
@@ -136,7 +162,7 @@ def _same_day(year: int, ref: dt.date) -> int:
 
 def analog_paths(s: Series, t: int, horizon: int, years: list[int]) -> np.ndarray:
     """One path per analog year: s(t) + (s_y(a+k) - s_y(a)), k = 1..horizon."""
-    now = s.at(t)
+    now = s.live_at(t)
     ref = dt.date.fromordinal(t)
     paths = []
     for y in years:
@@ -150,7 +176,7 @@ def analog_paths(s: Series, t: int, horizon: int, years: list[int]) -> np.ndarra
 
 def forecast(s: Series, t: int, horizon: int, thr: float, cap: float, years: list[int], inflate: float = 1.0) -> dict:
     """P(min level over the next `horizon` days <= thr) by three methods."""
-    now = s.at(t)
+    now = s.live_at(t)
     out = {"now": now}
     paths = analog_paths(s, t, horizon, years)
     if len(paths) >= 8:
@@ -158,67 +184,11 @@ def forecast(s: Series, t: int, horizon: int, thr: float, cap: float, years: lis
         wide = np.clip(mean + inflate * (paths - mean), 0, cap)
         out["analog"] = float((wide.min(axis=1) <= thr).mean())
         out["climatology"] = float(np.clip(mean, 0, cap).min() <= thr)
-    past = s.window(t - 29, 30)
+    past = s.live_window(t - 29, 30)
     if not np.isnan(past).any():
         slope = np.polyfit(np.arange(30), past, 1)[0]
         out["trend"] = float(now + slope * horizon <= thr or now + slope <= thr)
     return out
-
-
-def brier(p: np.ndarray, y: np.ndarray) -> float:
-    return float(np.mean((p - y) ** 2))
-
-
-def evaluate(series: dict[str, Series], thr_frac: float, horizon: int, issue_years: range, inflate: float,
-             step: int = 7, first_analog_year: int = 1986, calibrator=None, return_raw: bool = False) -> dict:
-    """Weekly issue dates through each year; event = level at or below thr within `horizon` days,
-    counted only when the reservoir is above thr on the issue date."""
-    rec = {m: [] for m in ("analog", "climatology", "trend")}
-    ys = []
-    for code, s in series.items():
-        cap = CAPACITY_AF[code]
-        thr = thr_frac * cap
-        for year in issue_years:
-            analogs = [y for y in range(first_analog_year, year)]
-            t = dt.date(year, 1, 1).toordinal()
-            while t < dt.date(year + 1, 1, 1).toordinal():
-                now = s.at(t)
-                fut = s.window(t + 1, horizon)
-                if np.isfinite(now) and now > thr and not np.isnan(fut).any():
-                    f = forecast(s, t, horizon, thr, cap, analogs, inflate)
-                    if all(m in f for m in rec):
-                        for m in rec:
-                            rec[m].append(f[m])
-                        ys.append(float(fut.min() <= thr))
-                t += step
-    y = np.array(ys)
-    if calibrator is not None:
-        rec["analog_calibrated"] = list(calibrator(np.array(rec["analog"])))
-    if return_raw:
-        return {"p": np.array(rec["analog"]), "y": y}
-    res = {"cases": int(len(y)), "events": int(y.sum()), "base_rate": float(y.mean()) if len(y) else None}
-    clim_brier = brier(np.full_like(y, y.mean()), y)
-    for m, p in rec.items():
-        p = np.array(p)
-        warn = p >= 0.5
-        res[m] = {
-            "brier": round(brier(p, y), 4),
-            "brier_skill_vs_base_rate": round(1 - brier(p, y) / clim_brier, 3),
-            "hit_rate": round(float(warn[y == 1].mean()), 3),
-            "false_alarm_ratio": round(float((warn & (y == 0)).sum() / max(1, warn.sum())), 3),
-            "warnings": int(warn.sum()),
-        }
-    # reliability of the (calibrated, if available) analog probabilities
-    p = np.array(rec.get("analog_calibrated", rec["analog"]))
-    bins = [0, 0.1, 0.3, 0.5, 0.7, 0.9, 1.01]
-    rel = []
-    for lo, hi in zip(bins[:-1], bins[1:]):
-        k = (p >= lo) & (p < hi)
-        if k.sum():
-            rel.append({"p": f"{lo:.1f}-{min(hi, 1):.1f}", "n": int(k.sum()), "mean_forecast": round(float(p[k].mean()), 3),
-                        "observed": round(float(y[k].mean()), 3)})
-    res["analog_reliability"] = rel
-    return res
 
 
 def first_warning(s: Series, crossing: int, thr: float, cap: float, horizon: int, method: str,
@@ -235,10 +205,3 @@ def first_warning(s: Series, crossing: int, thr: float, cap: float, horizon: int
         elif not ok:
             lead = None
     return lead
-
-
-def fit_calibrator(p: np.ndarray, y: np.ndarray):
-    """Isotonic map from raw ensemble share to observed frequency, fitted on calibration years only."""
-    from sklearn.isotonic import IsotonicRegression
-    iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(p, y)
-    return iso.predict

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water.DRIE: reservoir savings planner</title>
+<style>
+  :root { color-scheme:light; --page:#f4f5f6; --card:#fff; --ink:#191919; --muted:#5c5c5c; --line:#d9dcdf; --s1:#257de0; --s2:#f47230; --band:#257de026; --field:#fff; }
+  @media (prefers-color-scheme:dark) { :root { color-scheme:dark; --page:#111; --card:#191919; --ink:#efefef; --muted:#a6a6a6; --line:#3a3a3a; --s1:#338ced; --s2:#e76624; --band:#338ced33; --field:#222; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--page); color:var(--ink); }
+  main { max-width:1040px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 6px; } h2 { font-size:19px; margin:0 0 6px; }
+  p { margin:6px 0 10px; } .muted { color:var(--muted); font-size:14px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-top:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; align-items:end; }
+  label { display:block; font-size:14px; color:var(--muted); }
+  input,select,textarea,button { font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:6px; padding:7px 9px; width:100%; min-height:42px; }
+  button { width:auto; cursor:pointer; } :focus-visible { outline:2px solid var(--s1); outline-offset:2px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  #verdict { font-size:21px; line-height:1.35; margin:0; }
+  svg { display:block; width:100%; height:340px; touch-action:pan-y; } svg text { fill:var(--muted); font-size:12px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; } .legend i { display:inline-block; width:18px; margin-right:6px; vertical-align:middle; }
+  .plot { position:relative; } #tip { position:absolute; pointer-events:none; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:6px 9px; font-size:13px; white-space:nowrap; }
+  .scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+  th,td { text-align:right; padding:6px 10px; border-bottom:1px solid var(--line); white-space:nowrap; } th:first-child,td:first-child { text-align:left; } th { color:var(--muted); font-weight:600; }
+  #error { font-weight:600; } [hidden] { display:none !important; } a { color:var(--s1); } summary { cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How much water must we save, and by when?</h1>
+  <p>Pick a reservoir and a line it must not cross. The planner replays every earlier year from the same date, then works out the daily saving that keeps the lake above the line.</p>
+
+  <section aria-label="Question">
+    <div class="grid">
+      <label>Reservoir <select id="res"></select></label>
+      <label>Forecast made on <input id="date" type="date"></label>
+      <label>Days ahead <input id="days" type="number" min="7" max="300" step="1"></label>
+      <label>Line, % of capacity <input id="line" type="number" min="1" max="99" step="0.1"></label>
+      <label>Accepted risk of crossing <select id="risk"><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.2">20%</option><option value="0.5">50%</option></select></label>
+    </div>
+    <div class="presets">
+      <button type="button" data-preset="ORO,2021-04-28,186,24.3">Oroville, spring 2021</button>
+      <button type="button" data-preset="PNF,2022-05-15,90,30">Pine Flat, May 2022</button>
+      <button type="button" data-preset="SHA,latest,90,30">Shasta, latest data</button>
+    </div>
+    <details style="margin-top:12px">
+      <summary>Use your own reservoir</summary>
+      <p class="muted">One line per reading: <code>2024-03-28,1250</code> (date, storage). Weekly or daily, any volume unit. It needs at least 8 earlier years. The data stays in your browser.</p>
+      <textarea id="csv" rows="5" aria-label="Date and storage, one reading per line"></textarea>
+      <div class="grid" style="margin-top:8px">
+        <label>Or choose a CSV file <input id="file" type="file" accept=".csv,.txt"></label>
+        <label>Capacity, same unit <input id="cap" type="number" min="0" step="any"></label>
+        <label>Unit name <input id="unit" value="million m³"></label>
+        <button type="button" id="use">Use this data</button>
+      </div>
+    </details>
+    <p id="error" role="alert" hidden></p>
+  </section>
+
+  <div id="out">
+  <section aria-live="polite"><p id="verdict"></p><p class="muted" id="basis"></p></section>
+
+  <section>
+    <h2>Storage paths</h2>
+    <div class="legend" id="legend"></div>
+    <div class="plot"><svg id="chart" viewBox="0 0 960 340" role="img" aria-label="Forecast range of storage with the line not to cross"></svg><div id="tip" hidden></div></div>
+    <p class="muted" id="chartnote"></p>
+  </section>
+
+  <section>
+    <h2>The price of waiting</h2>
+    <p>The same promise, started later.</p>
+    <div class="scroll"><table id="wait"></table></div>
+    <p class="muted">In the 2010–2026 test on 12 reservoirs (30% line, 30 to 90 days), 90% plans held in 96–97% of cases, but asked for about four times the water that hindsight says was needed. Treat the figure as a cautious upper estimate. It assumes saved water stays in the lake.</p>
+  </section>
+
+  <section>
+    <h2>Is it worth paying for?</h2>
+    <div class="grid">
+      <label>Cost of saving one <span class="u"></span> <input id="price" type="number" min="0" step="any" value="200"></label>
+      <label>Loss if the line is crossed <input id="loss" type="number" min="0" step="any" value="100000000"></label>
+    </div>
+    <p class="muted">Both are made-up starting values, in any currency. Enter your own. Risks here are the uncorrected share of replayed years, so they can differ from the chance at the top.</p>
+    <p id="money"></p>
+    <div class="scroll"><table id="bill"></table></div>
+  </section>
+
+  <section>
+    <h2>Water ledger, last 12 full months</h2>
+    <p>Opening + gains − draws = closing. Gains and draws are net daily changes, because only storage is measured.</p>
+    <div class="scroll"><table id="ledger"></table></div>
+  </section>
+  </div>
+
+  <p class="muted">Storage data: California Data Exchange Center. This is a planning aid built on past storage only; it knows nothing about snowpack, weather forecasts or changed operating rules. <a href="https://github.com/Siddhantdamre/Water.DRIE">Method, tests and limits</a> · <a href="index.html">Earlier synthetic-data audit</a></p>
+</main>
+<script src="planner_data.js"></script>
+<script src="engine.js"></script>
+<script>
+const D = DRIE, DATA = DRIE_DATA, $ = (id) => document.getElementById(id);
+const cache = {}, fmt = (v) => Math.round(v).toLocaleString("en-US");
+let own = null, view = null;
+// at least 3 significant digits, so small units do not round to 0
+const vol = (v) => (Math.abs(v) >= 100 || v === 0 ? fmt(v) : v.toLocaleString("en-US", { maximumSignificantDigits: 3 }));
+const pc = (p) => (p > 0 && p < 0.01 ? "under 1%" : p < 1 && p > 0.99 ? "over 99%" : Math.round(p * 100) + "%");
+const nice = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+
+function table(node, head, rows) {
+  const tr = (cells, tag) => { const r = document.createElement("tr"); cells.forEach((c) => r.append(el(tag, c))); return r; };
+  node.replaceChildren(tr(head, "th"), ...rows.map((r) => tr(r, "td")));
+}
+function current() {
+  const code = $("res").value;
+  if (code === "OWN") return own;
+  if (!cache[code]) { const r = DATA.reservoirs[code]; cache[code] = { ...D.unpack(r), name: r.name, cap: r.capacity, unit: "acre-foot", units: "acre-feet", first: DATA.first_year, code }; }
+  return cache[code];
+}
+function fail(msg) { $("error").textContent = msg; $("error").hidden = false; $("out").hidden = true; }
+
+function update() {
+  $("error").hidden = true; $("out").hidden = false;
+  const s = current(), date = $("date").value, H = Number($("days").value), pct = Number($("line").value), risk = Number($("risk").value);
+  if (!date) return fail("Choose a forecast date.");
+  if (!Number.isInteger(H) || H < 7 || H > 300) return fail("Days ahead must be a whole number from 7 to 300.");
+  if (!(pct > 0 && pct < 100)) return fail("The line must be between 0 and 100% of capacity.");
+  const day = D.toDay(date), line = (pct / 100) * s.cap, now = D.slice(s, day, 1);
+  if (!now) return fail(`No storage reading for ${s.name} on ${nice(date)}. Data runs from ${nice(D.toIso(s.d0))} to ${nice(D.toIso(s.d0 + s.x.length - 1))}.`);
+  if (now[0] <= line) return fail(`On that date ${s.name} was already at ${(100 * now[0] / s.cap).toFixed(1)}% of capacity on ${nice(date)}, at or below your line. Lower the line or pick another date.`);
+  const e = D.ensemble(s, day, H, DATA.factor, s.cap, s.first);
+  if (!e) return fail("Fewer than 8 earlier years cover this window, so there is no forecast. Pick a later date.");
+
+  const raw = D.chance(e.paths, line), need = D.requiredSaving(e.paths, line, 0), save = D.savingForRisk(need, risk);
+  const map = s.code && pct === 30 ? DATA.calibration[H] : null, p = map ? D.calibrate(map, raw) : raw;
+  $("verdict").textContent = `Chance that ${s.name} falls to ${pct}% of capacity by ${nice(D.toIso(day + H))}: ${pc(p)}. ` +
+    (save > 0 ? `Saving ${vol(save)} ${s.units} a day from now keeps at least ${pc(1 - risk)} of the replayed years above it.` : `That is already within the ${pc(risk)} risk you accept, so no saving is needed.`);
+  $("basis").textContent = map
+    ? `${Math.round(raw * e.paths.length)} of ${e.paths.length} replayed years cross the line (${pc(raw)}); the chance shown is corrected for past over-confidence. The saving uses the replayed years directly.`
+    : `${Math.round(raw * e.paths.length)} of ${e.paths.length} replayed years cross the line. This share is uncorrected; in tests at a 30% line, high values were too high. The correction exists for the built-in reservoirs at 30% and 30, 60 or 90 days.`;
+  draw(s, day, H, line, e, save);
+
+  const delays = [0, 7, 14, 30, 60].filter((d) => d < H);
+  table($("wait"), ["Start", `Saving per day (${s.units})`, "Total saved", "Compared with now"], delays.map((d) => {
+    const c = D.savingForRisk(D.requiredSaving(e.paths, line, d), risk), start = d ? `in ${d} days` : "now";
+    if (!Number.isFinite(c)) return [start, "too late", "–", "–"];
+    return [start, vol(c), vol(c * (H - d)), save > 0 ? "×" + (c / save).toFixed(2) : "–"];
+  }));
+
+  const price = Number($("price").value), loss = Number($("loss").value);
+  document.querySelectorAll(".u").forEach((u) => (u.textContent = s.unit));
+  if (!(price >= 0 && loss >= 0) || $("price").value === "" || $("loss").value === "") { $("money").textContent = "Enter a cost and a loss, zero or more."; $("bill").replaceChildren(); }
+  else {
+    const b = D.cheapestPlan(need, H, price, loss), promised = need.filter((c) => c > save).length / need.length;
+    $("money").textContent = b.per_day > 0
+      ? `Cheapest on average: save ${vol(b.per_day)} ${s.units} a day. Expected bill ${fmt(b.total)}, against ${fmt(b.do_nothing)} for doing nothing.`
+      : `At these prices the cheapest choice is to save nothing and carry the risk. Expected bill ${fmt(b.total)}.`;
+    const row = (n, c, r) => [n, vol(c), fmt(c * H * price), pc(r), fmt(r * loss), fmt(c * H * price + r * loss)];
+    table($("bill"), ["Choice", "Saving per day", "Cost of water", "Risk left", "Expected loss", "Expected bill"],
+      [row("Do nothing", 0, raw), row("Cheapest on average", b.per_day, b.risk), row(`Your ${pc(risk)} risk plan`, save, promised)]);
+  }
+
+  const dt = new Date(day * 86400000), rows = D.ledger(s, dt.getUTCFullYear() - 1, dt.getUTCMonth(), 12, s.first);
+  const sg = (v) => (v === null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + vol(Math.abs(v)));
+  table($("ledger"), ["Month", "Opening", "Gains", "Draws", "Closing", "Change", "Usual change", "Against usual"],
+    rows.map((r) => [r.month, vol(r.opening), vol(r.gains), vol(r.draws), vol(r.closing), sg(r.change), sg(r.usual_change), sg(r.versus_usual)]));
+}
+
+function draw(s, day, H, line, e, save) {
+  const L = 74, R = 14, T = 12, B = 30, W = Math.max(300, $("chart").clientWidth || 960), Ht = 340, ticks = W < 560 ? 2 : 4, back = 60, x0 = day - back, days = back + H;
+  const q = (k, f) => { const a = e.paths.map((p) => p[k]).sort((u, v) => u - v); return a[Math.round(f * (a.length - 1))]; };
+  const lo = [], hi = [], mid = [];
+  for (let k = 0; k < H; k++) { lo.push(q(k, 0.1)); hi.push(q(k, 0.9)); mid.push(q(k, 0.5)); }
+  const actual = []; for (let d = x0; d <= day + H; d++) { const w = D.slice(s, d, 1); actual.push(w ? w[0] : null); }
+  const top = Math.max(line, ...hi, ...actual.filter((v) => v !== null)) * 1.06;
+  const raw = top / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= raw);
+  const X = (i) => L + (i / days) * (W - L - R), Y = (v) => T + (1 - v / top) * (Ht - T - B);
+  const path = (pts) => { let d = "", pen = false; for (const [x, v] of pts) { if (v === null) { pen = false; continue; } d += (pen ? "L" : "M") + X(x).toFixed(1) + " " + Y(v).toFixed(1); pen = true; } return d; };
+  let g = "";
+  for (let v = 0; v <= top; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${vol(v)}</text>`;
+  for (let i = 0; i <= ticks; i++) { const n = Math.round((i / ticks) * days); g += `<text x="${X(n)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : i === ticks ? "end" : "middle"}">${nice(D.toIso(x0 + n))}</text>`; }
+  const band = path([[back, e.now], ...hi.map((v, k) => [back + 1 + k, v])]) + [...lo.map((v, k) => [back + 1 + k, v])].reverse().map(([x, v]) => `L${X(x).toFixed(1)} ${Y(v).toFixed(1)}`).join("") + "Z";
+  g += `<path d="${band}" fill="var(--band)"/><path d="${path([[back, e.now], ...mid.map((v, k) => [back + 1 + k, v])])}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  g += `<path d="${path(actual.map((v, i) => [i, v]))}" fill="none" stroke="var(--s2)" stroke-width="2"/>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(line)}" y2="${Y(line)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  g += `<line x1="${X(back)}" x2="${X(back)}" y1="${T}" y2="${Ht - B}" stroke="var(--muted)"/><text x="${X(back) + 5}" y="${T + 10}">forecast made</text><line id="hair" y1="${T}" y2="${Ht - B}" stroke="var(--muted)" visibility="hidden"/>`;
+  $("chart").setAttribute("viewBox", `0 0 ${W} ${Ht}`); $("chart").innerHTML = g;
+  $("legend").innerHTML = '<span><i style="border-top:2px solid var(--s2)"></i>What storage did</span><span><i style="border-top:2px solid var(--s1)"></i>Middle forecast, no extra saving</span><span><i style="height:12px;background:var(--band)"></i>8 in 10 forecasts</span><span><i style="border-top:2px dashed var(--ink)"></i>Line not to cross</span>';
+  const fut = D.slice(s, day + 1, H);
+  let note = `Storage in ${s.units}. `;
+  if (fut) { const c = D.requiredSaving([fut], line, 0)[0]; note += c > 0 ? `What happened: storage did fall below the line. In hindsight ${vol(c)} ${s.units} a day would have prevented it${save > 0 ? `, against ${vol(save)} in the plan` : ""}. The real path already includes any cuts the operators made.` : "What happened: storage stayed above the line."; }
+  else note += "The outcome is not in the data yet.";
+  $("chartnote").textContent = note + " The forecast uses only earlier years.";
+  view = { x0, days, back, actual, mid, lo, hi, X, L, R, W, units: s.units };
+}
+$("chart").addEventListener("pointermove", (ev) => {
+  if (!view) return;
+  const v = view, box = $("chart").getBoundingClientRect(), x = ((ev.clientX - box.left) / box.width) * v.W;
+  const i = Math.max(0, Math.min(v.days, Math.round(((x - v.L) / (v.W - v.L - v.R)) * v.days))), k = i - v.back - 1;
+  const lines = [nice(D.toIso(v.x0 + i))];
+  if (v.actual[i] !== null) lines.push(`Actual: ${vol(v.actual[i])}`);
+  if (k >= 0) lines.push(`Middle forecast: ${vol(v.mid[k])}`, `8 in 10: ${vol(v.lo[k])} to ${vol(v.hi[k])}`);
+  const tip = $("tip"), hair = $("hair");
+  tip.replaceChildren(...lines.map((t) => el("div", t))); tip.hidden = false;
+  hair.setAttribute("x1", v.X(i)); hair.setAttribute("x2", v.X(i)); hair.setAttribute("visibility", "visible");
+  const px = (v.X(i) / v.W) * box.width;
+  tip.style.left = Math.max(0, px + 12 + tip.offsetWidth > box.width ? px - tip.offsetWidth - 12 : px + 12) + "px"; tip.style.top = "14px";
+});
+$("chart").addEventListener("pointerleave", () => { $("tip").hidden = true; $("hair")?.setAttribute("visibility", "hidden"); });
+
+let width = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; if (!$("out").hidden) update(); } });
+function lastDay(s) { let i = s.x.length - 1; while (i > 0 && s.x[i] === null) i--; return D.toIso(s.d0 + i); }
+function preset(code, date, days, line) { $("res").value = code; $("date").value = date === "latest" ? lastDay(current()) : date; $("days").value = days; $("line").value = line; update(); }
+document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => preset(...b.dataset.preset.split(","))));
+["res", "date", "days", "line", "risk", "price", "loss"].forEach((id) => $(id).addEventListener("change", update));
+$("file").addEventListener("change", async () => { if ($("file").files[0]) $("csv").value = await $("file").files[0].text(); });
+$("use").addEventListener("click", () => {
+  try {
+    const s = D.parseCsv($("csv").value), cap = Number($("cap").value), unit = $("unit").value.trim() || "unit";
+    if (!(cap > 0)) throw new Error("Enter the capacity, in the same unit as the storage column.");
+    if (s.x.some((v) => v !== null && v > cap * 1.1)) throw new Error("Some storage values are more than 10% above the capacity. Check the unit.");
+    own = { ...s, name: "your reservoir", cap, unit, units: unit, first: new Date(s.d0 * 86400000).getUTCFullYear(), code: null };
+    if (![...$("res").options].some((o) => o.value === "OWN")) $("res").add(new Option("Your reservoir", "OWN"));
+    preset("OWN", "latest", $("days").value, $("line").value);
+    if (s.skipped) { $("error").textContent = `${s.skipped} line${s.skipped > 1 ? "s were" : " was"} skipped (header, blank or unreadable).`; $("error").hidden = false; }
+  } catch (err) { fail(err.message); }
+});
+for (const [c, r] of Object.entries(DATA.reservoirs)) $("res").add(new Option(r.name, c));
+preset("ORO", "2021-04-28", 186, 24.3);
+</script>
+</body>
+</html>

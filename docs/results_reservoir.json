@@ -1,516 +1,1305 @@
 {
-  "california": {
-    "reservoirs": {
-      "SHA": "Shasta",
-      "ORO": "Oroville",
-      "CLE": "Trinity (Clair Engle)",
-      "NML": "New Melones",
-      "SNL": "San Luis",
-      "DNP": "Don Pedro",
-      "EXC": "McClure (Exchequer)",
-      "FOL": "Folsom",
-      "PNF": "Pine Flat",
-      "BUL": "New Bullards Bar",
-      "CMN": "Camanche",
-      "MIL": "Millerton"
-    },
-    "threshold": "30% of capacity",
-    "calibration_years": "1996-2009",
-    "test_years": "2010-2026",
-    "spread_factor": 0.75,
-    "spread_factor_calibration_brier": {
-      "0.5": 0.0193,
-      "0.75": 0.0188,
-      "1.0": 0.0198
-    },
-    "results": {
-      "30d": {
-        "cases": 9544,
-        "events": 212,
-        "base_rate": 0.022212908633696564,
-        "analog": {
-          "brier": 0.0115,
-          "brier_skill_vs_base_rate": 0.472,
-          "hit_rate": 0.745,
-          "false_alarm_ratio": 0.38,
-          "warnings": 255
-        },
-        "climatology": {
-          "brier": 0.0161,
-          "brier_skill_vs_base_rate": 0.257,
-          "hit_rate": 0.689,
-          "false_alarm_ratio": 0.376,
-          "warnings": 234
-        },
-        "trend": {
-          "brier": 0.022,
-          "brier_skill_vs_base_rate": -0.013,
-          "hit_rate": 0.778,
-          "false_alarm_ratio": 0.497,
-          "warnings": 328
-        },
-        "analog_calibrated": {
-          "brier": 0.0111,
-          "brier_skill_vs_base_rate": 0.489,
-          "hit_rate": 0.608,
-          "false_alarm_ratio": 0.314,
-          "warnings": 188
-        },
-        "analog_reliability": [
-          {
-            "p": "0.0-0.1",
-            "n": 9265,
-            "mean_forecast": 0.001,
-            "observed": 0.005
-          },
-          {
-            "p": "0.1-0.3",
-            "n": 46,
-            "mean_forecast": 0.217,
-            "observed": 0.478
-          },
-          {
-            "p": "0.3-0.5",
-            "n": 45,
-            "mean_forecast": 0.41,
-            "observed": 0.4
-          },
-          {
-            "p": "0.5-0.7",
-            "n": 50,
-            "mean_forecast": 0.576,
-            "observed": 0.52
-          },
-          {
-            "p": "0.7-0.9",
-            "n": 138,
-            "mean_forecast": 0.856,
-            "observed": 0.746
-          }
-        ]
-      },
-      "60d": {
-        "cases": 9500,
-        "events": 419,
-        "base_rate": 0.04410526315789474,
-        "analog": {
-          "brier": 0.0226,
-          "brier_skill_vs_base_rate": 0.463,
-          "hit_rate": 0.706,
-          "false_alarm_ratio": 0.361,
-          "warnings": 463
-        },
-        "climatology": {
-          "brier": 0.0308,
-          "brier_skill_vs_base_rate": 0.268,
-          "hit_rate": 0.649,
-          "false_alarm_ratio": 0.349,
-          "warnings": 418
-        },
-        "trend": {
-          "brier": 0.0635,
-          "brier_skill_vs_base_rate": -0.506,
-          "hit_rate": 0.723,
-          "false_alarm_ratio": 0.616,
-          "warnings": 790
-        },
-        "analog_calibrated": {
-          "brier": 0.0213,
-          "brier_skill_vs_base_rate": 0.494,
-          "hit_rate": 0.554,
-          "false_alarm_ratio": 0.277,
-          "warnings": 321
-        },
-        "analog_reliability": [
-          {
-            "p": "0.0-0.1",
-            "n": 8861,
-            "mean_forecast": 0.003,
-            "observed": 0.007
-          },
-          {
-            "p": "0.1-0.3",
-            "n": 176,
-            "mean_forecast": 0.171,
-            "observed": 0.358
-          },
-          {
-            "p": "0.3-0.5",
-            "n": 142,
-            "mean_forecast": 0.398,
-            "observed": 0.451
-          },
-          {
-            "p": "0.5-0.7",
-            "n": 63,
-            "mean_forecast": 0.685,
-            "observed": 0.524
-          },
-          {
-            "p": "0.7-0.9",
-            "n": 258,
-            "mean_forecast": 0.83,
-            "observed": 0.771
-          }
-        ]
-      },
-      "90d": {
-        "cases": 9445,
-        "events": 623,
-        "base_rate": 0.06596082583377448,
-        "analog": {
-          "brier": 0.0333,
-          "brier_skill_vs_base_rate": 0.46,
-          "hit_rate": 0.693,
-          "false_alarm_ratio": 0.331,
-          "warnings": 646
-        },
-        "climatology": {
-          "brier": 0.0426,
-          "brier_skill_vs_base_rate": 0.309,
-          "hit_rate": 0.642,
-          "false_alarm_ratio": 0.309,
-          "warnings": 579
-        },
-        "trend": {
-          "brier": 0.1077,
-          "brier_skill_vs_base_rate": -0.748,
-          "hit_rate": 0.652,
-          "false_alarm_ratio": 0.663,
-          "warnings": 1206
-        },
-        "analog_calibrated": {
-          "brier": 0.0315,
-          "brier_skill_vs_base_rate": 0.489,
-          "hit_rate": 0.544,
-          "false_alarm_ratio": 0.248,
-          "warnings": 451
-        },
-        "analog_reliability": [
-          {
-            "p": "0.0-0.1",
-            "n": 8637,
-            "mean_forecast": 0.007,
-            "observed": 0.016
-          },
-          {
-            "p": "0.1-0.3",
-            "n": 145,
-            "mean_forecast": 0.236,
-            "observed": 0.359
-          },
-          {
-            "p": "0.3-0.5",
-            "n": 212,
-            "mean_forecast": 0.418,
-            "observed": 0.462
-          },
-          {
-            "p": "0.5-0.7",
-            "n": 65,
-            "mean_forecast": 0.6,
-            "observed": 0.662
-          },
-          {
-            "p": "0.7-0.9",
-            "n": 386,
-            "mean_forecast": 0.833,
-            "observed": 0.767
-          }
-        ]
-      }
-    }
+ "california": {
+  "reservoirs": {
+   "SHA": "Shasta",
+   "ORO": "Oroville",
+   "CLE": "Trinity (Clair Engle)",
+   "NML": "New Melones",
+   "SNL": "San Luis",
+   "DNP": "Don Pedro",
+   "EXC": "McClure (Exchequer)",
+   "FOL": "Folsom",
+   "PNF": "Pine Flat",
+   "BUL": "New Bullards Bar",
+   "CMN": "Camanche",
+   "MIL": "Millerton"
   },
-  "oroville_2021": {
-    "event": "Hyatt Powerplant taken offline for low lake level, 2021-08-05 (first time ever)",
-    "threshold_ft": 641.39,
-    "warning_lead_days": {
-      "analog_90d": {
-        "days": 62,
-        "from": "2021-06-04"
-      },
-      "analog_180d": {
-        "days": 99,
-        "from": "2021-04-28"
-      },
-      "climatology_90d": {
-        "days": 60,
-        "from": "2021-06-06"
-      },
-      "climatology_180d": {
-        "days": 90,
-        "from": "2021-05-07"
-      },
-      "trend_90d": {
-        "days": 54,
-        "from": "2021-06-12"
-      },
-      "trend_180d": {
-        "days": 76,
-        "from": "2021-05-21"
-      }
-    }
+  "line": "30% of capacity",
+  "calibration_years": "1996-2009",
+  "test_years": "2010-2026",
+  "distinct_crossings_in_test_years": 48,
+  "spread_factor": 0.75,
+  "spread_factor_brier": {
+   "0.5": 0.019291926305513674,
+   "0.75": 0.01883905437117585,
+   "1.0": 0.01975985402460113
   },
-  "india_2024": {
-    "issued_2024-03-28": {
-      "issue": "2024-03-28",
-      "target": "2024-05-30",
-      "weeks": 9,
-      "reservoirs": 139,
-      "events": 9,
-      "calibration": {
-        "window": "2024-01-25 -> 2024-03-28",
-        "mae_pct_points": {
-          "trend": 13.94,
-          "normal": 6.35
-        },
-        "point_forecast_used": "normal"
-      },
-      "cwc_flag": {
-        "brier": 0.1295,
-        "brier_skill_vs_base_rate": -1.138,
-        "caught": 5,
-        "of": 9,
-        "warnings": 19,
-        "false_warnings": 14
-      },
-      "trend": {
-        "brier": 0.2086,
-        "brier_skill_vs_base_rate": -2.445,
-        "caught": 4,
-        "of": 9,
-        "warnings": 28,
-        "false_warnings": 24
-      },
-      "normal": {
-        "brier": 0.0504,
-        "brier_skill_vs_base_rate": 0.168,
-        "caught": 3,
-        "of": 9,
-        "warnings": 4,
-        "false_warnings": 1
-      },
-      "water_drie": {
-        "brier": 0.0476,
-        "brier_skill_vs_base_rate": 0.214,
-        "caught": 3,
-        "of": 9,
-        "warnings": 4,
-        "false_warnings": 1
-      },
-      "events_list": [
-        {
-          "name": "ALMATTI",
-          "now_pct": 20.5,
-          "actual_pct": 3.6,
-          "p_water_drie": 0.227,
-          "cwc_flag": false,
-          "trend": false,
-          "normal": false
-        },
-        {
-          "name": "DIMBHE DAM",
-          "now_pct": 40.1,
-          "actual_pct": 4.0,
-          "p_water_drie": 0.227,
-          "cwc_flag": false,
-          "trend": true,
-          "normal": false
-        },
-        {
-          "name": "JAYAKWADI(PAITHAN)",
-          "now_pct": 22.0,
-          "actual_pct": 4.8,
-          "p_water_drie": 0.22,
-          "cwc_flag": true,
-          "trend": false,
-          "normal": false
-        },
-        {
-          "name": "KANDALERU",
-          "now_pct": 5.5,
-          "actual_pct": 4.0,
-          "p_water_drie": 0.647,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": true
-        },
-        {
-          "name": "MACHCHHU-II",
-          "now_pct": 35.2,
-          "actual_pct": 3.3,
-          "p_water_drie": 0.02,
-          "cwc_flag": false,
-          "trend": false,
-          "normal": false
-        },
-        {
-          "name": "MANIKDOH",
-          "now_pct": 8.7,
-          "actual_pct": 2.1,
-          "p_water_drie": 0.72,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": true
-        },
-        {
-          "name": "NANAK SAGAR",
-          "now_pct": 30.1,
-          "actual_pct": 0.0,
-          "p_water_drie": 0.667,
-          "cwc_flag": false,
-          "trend": false,
-          "normal": true
-        },
-        {
-          "name": "NARAYANPUR",
-          "now_pct": 10.3,
-          "actual_pct": 2.8,
-          "p_water_drie": 0.367,
-          "cwc_flag": true,
-          "trend": false,
-          "normal": false
-        },
-        {
-          "name": "URMODI",
-          "now_pct": 19.0,
-          "actual_pct": 4.8,
-          "p_water_drie": 0.133,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": false
-        }
-      ],
-      "top_false_alarms": [
-        {
-          "name": "TEHRI",
-          "now_pct": 21.9,
-          "actual_pct": 5.3,
-          "p_water_drie": 0.647
-        }
-      ]
+  "results": {
+   "30d": {
+    "cases": 9544,
+    "cases_that_crossed": 212,
+    "methods": {
+     "analog": {
+      "brier": 0.0115,
+      "skill": 0.472,
+      "caught": 0.745,
+      "false_share": 0.38,
+      "warnings": 255
+     },
+     "average_change": {
+      "brier": 0.0161,
+      "skill": 0.257,
+      "caught": 0.689,
+      "false_share": 0.376,
+      "warnings": 234
+     },
+     "trend": {
+      "brier": 0.0219,
+      "skill": -0.008,
+      "caught": 0.778,
+      "false_share": 0.495,
+      "warnings": 327
+     },
+     "seasonal_odds": {
+      "brier": 0.0213,
+      "skill": 0.021,
+      "caught": 0.0,
+      "false_share": null,
+      "warnings": 0
+     },
+     "water_drie": {
+      "brier": 0.0111,
+      "skill": 0.489,
+      "caught": 0.608,
+      "false_share": 0.314,
+      "warnings": 188
+     },
+     "logistic": {
+      "brier": 0.0136,
+      "skill": 0.374,
+      "caught": 0.222,
+      "false_share": 0.145,
+      "warnings": 55
+     },
+     "boosted_trees": {
+      "brier": 0.0118,
+      "skill": 0.456,
+      "caught": 0.453,
+      "false_share": 0.213,
+      "warnings": 122
+     }
     },
-    "issued_2024-03-07": {
-      "issue": "2024-03-07",
-      "target": "2024-05-09",
-      "weeks": 9,
-      "reservoirs": 142,
-      "events": 8,
-      "calibration": {
-        "window": "2024-01-04 -> 2024-03-07",
-        "mae_pct_points": {
-          "trend": 19.26,
-          "normal": 7.19
-        },
-        "point_forecast_used": "normal"
+    "reliability": {
+     "analog": [
+      {
+       "bin": "0-0.1",
+       "n": 9070,
+       "forecast": 0.002,
+       "observed": 0.002
       },
-      "cwc_flag": {
-        "brier": 0.0915,
-        "brier_skill_vs_base_rate": -0.722,
-        "caught": 6,
-        "of": 8,
-        "warnings": 17,
-        "false_warnings": 11
+      {
+       "bin": "0.1-0.3",
+       "n": 150,
+       "forecast": 0.189,
+       "observed": 0.12
       },
-      "trend": {
-        "brier": 0.162,
-        "brier_skill_vs_base_rate": -2.047,
-        "caught": 6,
-        "of": 8,
-        "warnings": 27,
-        "false_warnings": 21
+      {
+       "bin": "0.3-0.5",
+       "n": 69,
+       "forecast": 0.382,
+       "observed": 0.29
       },
-      "normal": {
-        "brier": 0.0423,
-        "brier_skill_vs_base_rate": 0.205,
-        "caught": 2,
-        "of": 8,
-        "warnings": 2,
-        "false_warnings": 0
+      {
+       "bin": "0.5-0.7",
+       "n": 71,
+       "forecast": 0.585,
+       "observed": 0.423
       },
-      "water_drie": {
-        "brier": 0.0291,
-        "brier_skill_vs_base_rate": 0.453,
-        "caught": 2,
-        "of": 8,
-        "warnings": 2,
-        "false_warnings": 0
+      {
+       "bin": "0.7-0.9",
+       "n": 79,
+       "forecast": 0.811,
+       "observed": 0.519
       },
-      "events_list": [
-        {
-          "name": "CHANDAN DAM",
-          "now_pct": 7.1,
-          "actual_pct": 0.0,
-          "p_water_drie": 0.233,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": false
-        },
-        {
-          "name": "KADDAM (K.N.R.)",
-          "now_pct": 5.8,
-          "actual_pct": 0.0,
-          "p_water_drie": 0.76,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": true
-        },
-        {
-          "name": "KANDALERU",
-          "now_pct": 7.6,
-          "actual_pct": 4.0,
-          "p_water_drie": 0.307,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": false
-        },
-        {
-          "name": "MANIKDOH",
-          "now_pct": 30.9,
-          "actual_pct": 2.8,
-          "p_water_drie": 0.327,
-          "cwc_flag": false,
-          "trend": false,
-          "normal": false
-        },
-        {
-          "name": "NANAK SAGAR",
-          "now_pct": 30.1,
-          "actual_pct": 2.3,
-          "p_water_drie": 0.3,
-          "cwc_flag": false,
-          "trend": false,
-          "normal": false
-        },
-        {
-          "name": "NARAYANPUR",
-          "now_pct": 10.4,
-          "actual_pct": 3.1,
-          "p_water_drie": 0.433,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": false
-        },
-        {
-          "name": "SOMASILA",
-          "now_pct": 10.1,
-          "actual_pct": 0.9,
-          "p_water_drie": 0.32,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": false
-        },
-        {
-          "name": "TUNGABHADRA",
-          "now_pct": 6.7,
-          "actual_pct": 3.0,
-          "p_water_drie": 0.673,
-          "cwc_flag": true,
-          "trend": true,
-          "normal": true
-        }
-      ],
-      "top_false_alarms": []
+      {
+       "bin": "0.9-1",
+       "n": 105,
+       "forecast": 0.973,
+       "observed": 0.829
+      }
+     ],
+     "water_drie": [
+      {
+       "bin": "0-0.1",
+       "n": 9265,
+       "forecast": 0.001,
+       "observed": 0.005
+      },
+      {
+       "bin": "0.1-0.3",
+       "n": 46,
+       "forecast": 0.217,
+       "observed": 0.478
+      },
+      {
+       "bin": "0.3-0.5",
+       "n": 45,
+       "forecast": 0.41,
+       "observed": 0.4
+      },
+      {
+       "bin": "0.5-0.7",
+       "n": 50,
+       "forecast": 0.576,
+       "observed": 0.52
+      },
+      {
+       "bin": "0.7-0.9",
+       "n": 138,
+       "forecast": 0.856,
+       "observed": 0.746
+      }
+     ]
+    },
+    "brier_gain_95_interval": {
+     "analog": [
+      -0.00076,
+      0.00185
+     ],
+     "average_change": [
+      0.00108,
+      0.01
+     ],
+     "trend": [
+      0.00677,
+      0.01508
+     ],
+     "seasonal_odds": [
+      0.00661,
+      0.01469
+     ],
+     "logistic": [
+      0.00034,
+      0.00488
+     ],
+     "boosted_trees": [
+      -0.00088,
+      0.00235
+     ]
+    },
+    "value_by_cost_loss_ratio": {
+     "0.05": {
+      "analog": 0.86,
+      "average_change": 0.67,
+      "trend": 0.74,
+      "seasonal_odds": 0.12,
+      "water_drie": 0.84,
+      "logistic": 0.71,
+      "boosted_trees": 0.74
+     },
+     "0.1": {
+      "analog": 0.78,
+      "average_change": 0.64,
+      "trend": 0.69,
+      "seasonal_odds": 0.04,
+      "water_drie": 0.74,
+      "logistic": 0.65,
+      "boosted_trees": 0.66
+     },
+     "0.2": {
+      "analog": 0.65,
+      "average_change": 0.58,
+      "trend": 0.59,
+      "seasonal_odds": 0.01,
+      "water_drie": 0.67,
+      "logistic": 0.45,
+      "boosted_trees": 0.57
+     },
+     "0.5": {
+      "analog": 0.29,
+      "average_change": 0.27,
+      "trend": 0.01,
+      "seasonal_odds": 0.0,
+      "water_drie": 0.33,
+      "logistic": 0.18,
+      "boosted_trees": 0.33
+     }
+    },
+    "savings_plans": {
+     "90%": {
+      "promised": 0.9,
+      "cases": 474,
+      "would_have_crossed": 196,
+      "ensemble_quantile": 0.56,
+      "plans": {
+       "water_drie": {
+        "held": 0.835,
+        "rescued": 0.602,
+        "water_vs_hindsight": 1.73
+       },
+       "ensemble_as_is": {
+        "held": 0.962,
+        "rescued": 0.908,
+        "water_vs_hindsight": 4.15
+       },
+       "average_path": {
+        "held": 0.781,
+        "rescued": 0.469,
+        "water_vs_hindsight": 1.36
+       },
+       "trend_path": {
+        "held": 0.806,
+        "rescued": 0.531,
+        "water_vs_hindsight": 1.82
+       },
+       "average_path_plus_margin": {
+        "held": 0.878,
+        "rescued": 0.704,
+        "water_vs_hindsight": 2.18
+       },
+       "trend_path_plus_margin": {
+        "held": 0.806,
+        "rescued": 0.531,
+        "water_vs_hindsight": 1.82
+       }
+      }
+     },
+     "80%": {
+      "promised": 0.8,
+      "cases": 474,
+      "would_have_crossed": 196,
+      "ensemble_quantile": 0.5,
+      "plans": {
+       "water_drie": {
+        "held": 0.802,
+        "rescued": 0.52,
+        "water_vs_hindsight": 1.53
+       },
+       "ensemble_as_is": {
+        "held": 0.924,
+        "rescued": 0.816,
+        "water_vs_hindsight": 2.88
+       },
+       "average_path": {
+        "held": 0.781,
+        "rescued": 0.469,
+        "water_vs_hindsight": 1.36
+       },
+       "trend_path": {
+        "held": 0.806,
+        "rescued": 0.531,
+        "water_vs_hindsight": 1.82
+       },
+       "average_path_plus_margin": {
+        "held": 0.781,
+        "rescued": 0.469,
+        "water_vs_hindsight": 1.36
+       },
+       "trend_path_plus_margin": {
+        "held": 0.806,
+        "rescued": 0.531,
+        "water_vs_hindsight": 1.82
+       }
+      }
+     }
     }
+   },
+   "60d": {
+    "cases": 9500,
+    "cases_that_crossed": 419,
+    "methods": {
+     "analog": {
+      "brier": 0.0226,
+      "skill": 0.463,
+      "caught": 0.706,
+      "false_share": 0.361,
+      "warnings": 463
+     },
+     "average_change": {
+      "brier": 0.0308,
+      "skill": 0.268,
+      "caught": 0.649,
+      "false_share": 0.349,
+      "warnings": 418
+     },
+     "trend": {
+      "brier": 0.0635,
+      "skill": -0.506,
+      "caught": 0.723,
+      "false_share": 0.616,
+      "warnings": 790
+     },
+     "seasonal_odds": {
+      "brier": 0.0387,
+      "skill": 0.083,
+      "caught": 0.072,
+      "false_share": 0.524,
+      "warnings": 63
+     },
+     "water_drie": {
+      "brier": 0.0213,
+      "skill": 0.494,
+      "caught": 0.554,
+      "false_share": 0.277,
+      "warnings": 321
+     },
+     "logistic": {
+      "brier": 0.0285,
+      "skill": 0.324,
+      "caught": 0.26,
+      "false_share": 0.148,
+      "warnings": 128
+     },
+     "boosted_trees": {
+      "brier": 0.0226,
+      "skill": 0.465,
+      "caught": 0.446,
+      "false_share": 0.194,
+      "warnings": 232
+     }
+    },
+    "reliability": {
+     "analog": [
+      {
+       "bin": "0-0.1",
+       "n": 8579,
+       "forecast": 0.003,
+       "observed": 0.004
+      },
+      {
+       "bin": "0.1-0.3",
+       "n": 315,
+       "forecast": 0.182,
+       "observed": 0.117
+      },
+      {
+       "bin": "0.3-0.5",
+       "n": 143,
+       "forecast": 0.381,
+       "observed": 0.343
+      },
+      {
+       "bin": "0.5-0.7",
+       "n": 107,
+       "forecast": 0.577,
+       "observed": 0.43
+      },
+      {
+       "bin": "0.7-0.9",
+       "n": 143,
+       "forecast": 0.815,
+       "observed": 0.566
+      },
+      {
+       "bin": "0.9-1",
+       "n": 213,
+       "forecast": 0.976,
+       "observed": 0.793
+      }
+     ],
+     "water_drie": [
+      {
+       "bin": "0-0.1",
+       "n": 8861,
+       "forecast": 0.003,
+       "observed": 0.007
+      },
+      {
+       "bin": "0.1-0.3",
+       "n": 176,
+       "forecast": 0.171,
+       "observed": 0.358
+      },
+      {
+       "bin": "0.3-0.5",
+       "n": 142,
+       "forecast": 0.398,
+       "observed": 0.451
+      },
+      {
+       "bin": "0.5-0.7",
+       "n": 63,
+       "forecast": 0.685,
+       "observed": 0.524
+      },
+      {
+       "bin": "0.7-0.9",
+       "n": 258,
+       "forecast": 0.83,
+       "observed": 0.771
+      }
+     ]
+    },
+    "brier_gain_95_interval": {
+     "analog": [
+      -0.00078,
+      0.00381
+     ],
+     "average_change": [
+      0.00245,
+      0.0182
+     ],
+     "trend": [
+      0.03409,
+      0.05125
+     ],
+     "seasonal_odds": [
+      0.01177,
+      0.02464
+     ],
+     "logistic": [
+      0.00345,
+      0.01164
+     ],
+     "boosted_trees": [
+      -0.00186,
+      0.0049
+     ]
+    },
+    "value_by_cost_loss_ratio": {
+     "0.05": {
+      "analog": 0.85,
+      "average_change": 0.63,
+      "trend": 0.66,
+      "seasonal_odds": 0.4,
+      "water_drie": 0.84,
+      "logistic": 0.6,
+      "boosted_trees": 0.76
+     },
+     "0.1": {
+      "analog": 0.77,
+      "average_change": 0.61,
+      "trend": 0.59,
+      "seasonal_odds": 0.2,
+      "water_drie": 0.78,
+      "logistic": 0.49,
+      "boosted_trees": 0.68
+     },
+     "0.2": {
+      "analog": 0.66,
+      "average_change": 0.56,
+      "trend": 0.43,
+      "seasonal_odds": 0.1,
+      "water_drie": 0.62,
+      "logistic": 0.41,
+      "boosted_trees": 0.56
+     },
+     "0.5": {
+      "analog": 0.31,
+      "average_change": 0.3,
+      "trend": -0.44,
+      "seasonal_odds": -0.01,
+      "water_drie": 0.34,
+      "logistic": 0.21,
+      "boosted_trees": 0.34
+     }
+    },
+    "savings_plans": {
+     "90%": {
+      "promised": 0.9,
+      "cases": 921,
+      "would_have_crossed": 382,
+      "ensemble_quantile": 0.58,
+      "plans": {
+       "water_drie": {
+        "held": 0.835,
+        "rescued": 0.602,
+        "water_vs_hindsight": 1.95
+       },
+       "ensemble_as_is": {
+        "held": 0.967,
+        "rescued": 0.921,
+        "water_vs_hindsight": 4.33
+       },
+       "average_path": {
+        "held": 0.773,
+        "rescued": 0.453,
+        "water_vs_hindsight": 1.46
+       },
+       "trend_path": {
+        "held": 0.811,
+        "rescued": 0.545,
+        "water_vs_hindsight": 2.34
+       },
+       "average_path_plus_margin": {
+        "held": 0.878,
+        "rescued": 0.707,
+        "water_vs_hindsight": 2.26
+       },
+       "trend_path_plus_margin": {
+        "held": 0.858,
+        "rescued": 0.657,
+        "water_vs_hindsight": 2.68
+       }
+      }
+     },
+     "80%": {
+      "promised": 0.8,
+      "cases": 921,
+      "would_have_crossed": 382,
+      "ensemble_quantile": 0.5,
+      "plans": {
+       "water_drie": {
+        "held": 0.799,
+        "rescued": 0.516,
+        "water_vs_hindsight": 1.66
+       },
+       "ensemble_as_is": {
+        "held": 0.934,
+        "rescued": 0.84,
+        "water_vs_hindsight": 3.06
+       },
+       "average_path": {
+        "held": 0.773,
+        "rescued": 0.453,
+        "water_vs_hindsight": 1.46
+       },
+       "trend_path": {
+        "held": 0.811,
+        "rescued": 0.545,
+        "water_vs_hindsight": 2.34
+       },
+       "average_path_plus_margin": {
+        "held": 0.773,
+        "rescued": 0.453,
+        "water_vs_hindsight": 1.46
+       },
+       "trend_path_plus_margin": {
+        "held": 0.811,
+        "rescued": 0.545,
+        "water_vs_hindsight": 2.34
+       }
+      }
+     }
+    }
+   },
+   "90d": {
+    "cases": 9445,
+    "cases_that_crossed": 623,
+    "methods": {
+     "analog": {
+      "brier": 0.0333,
+      "skill": 0.46,
+      "caught": 0.693,
+      "false_share": 0.331,
+      "warnings": 646
+     },
+     "average_change": {
+      "brier": 0.0426,
+      "skill": 0.309,
+      "caught": 0.642,
+      "false_share": 0.309,
+      "warnings": 579
+     },
+     "trend": {
+      "brier": 0.1077,
+      "skill": -0.748,
+      "caught": 0.652,
+      "false_share": 0.663,
+      "warnings": 1206
+     },
+     "seasonal_odds": {
+      "brier": 0.0545,
+      "skill": 0.116,
+      "caught": 0.164,
+      "false_share": 0.51,
+      "warnings": 208
+     },
+     "water_drie": {
+      "brier": 0.0315,
+      "skill": 0.489,
+      "caught": 0.544,
+      "false_share": 0.248,
+      "warnings": 451
+     },
+     "logistic": {
+      "brier": 0.0424,
+      "skill": 0.312,
+      "caught": 0.281,
+      "false_share": 0.19,
+      "warnings": 216
+     },
+     "boosted_trees": {
+      "brier": 0.0356,
+      "skill": 0.423,
+      "caught": 0.446,
+      "false_share": 0.199,
+      "warnings": 347
+     }
+    },
+    "reliability": {
+     "analog": [
+      {
+       "bin": "0-0.1",
+       "n": 8153,
+       "forecast": 0.004,
+       "observed": 0.009
+      },
+      {
+       "bin": "0.1-0.3",
+       "n": 420,
+       "forecast": 0.188,
+       "observed": 0.114
+      },
+      {
+       "bin": "0.3-0.5",
+       "n": 226,
+       "forecast": 0.389,
+       "observed": 0.305
+      },
+      {
+       "bin": "0.5-0.7",
+       "n": 157,
+       "forecast": 0.582,
+       "observed": 0.465
+      },
+      {
+       "bin": "0.7-0.9",
+       "n": 189,
+       "forecast": 0.819,
+       "observed": 0.63
+      },
+      {
+       "bin": "0.9-1",
+       "n": 300,
+       "forecast": 0.977,
+       "observed": 0.8
+      }
+     ],
+     "water_drie": [
+      {
+       "bin": "0-0.1",
+       "n": 8637,
+       "forecast": 0.007,
+       "observed": 0.016
+      },
+      {
+       "bin": "0.1-0.3",
+       "n": 145,
+       "forecast": 0.236,
+       "observed": 0.359
+      },
+      {
+       "bin": "0.3-0.5",
+       "n": 212,
+       "forecast": 0.418,
+       "observed": 0.462
+      },
+      {
+       "bin": "0.5-0.7",
+       "n": 65,
+       "forecast": 0.6,
+       "observed": 0.662
+      },
+      {
+       "bin": "0.7-0.9",
+       "n": 386,
+       "forecast": 0.833,
+       "observed": 0.767
+      }
+     ]
+    },
+    "brier_gain_95_interval": {
+     "analog": [
+      -0.00045,
+      0.00441
+     ],
+     "average_change": [
+      0.00381,
+      0.02027
+     ],
+     "trend": [
+      0.06275,
+      0.0902
+     ],
+     "seasonal_odds": [
+      0.01464,
+      0.03429
+     ],
+     "logistic": [
+      0.00475,
+      0.01849
+     ],
+     "boosted_trees": [
+      -0.00081,
+      0.0096
+     ]
+    },
+    "value_by_cost_loss_ratio": {
+     "0.05": {
+      "analog": 0.77,
+      "average_change": 0.5,
+      "trend": 0.44,
+      "seasonal_odds": 0.38,
+      "water_drie": 0.74,
+      "logistic": 0.47,
+      "boosted_trees": 0.67
+     },
+     "0.1": {
+      "analog": 0.75,
+      "average_change": 0.61,
+      "trend": 0.51,
+      "seasonal_odds": 0.3,
+      "water_drie": 0.73,
+      "logistic": 0.51,
+      "boosted_trees": 0.66
+     },
+     "0.2": {
+      "analog": 0.63,
+      "average_change": 0.57,
+      "trend": 0.33,
+      "seasonal_odds": 0.15,
+      "water_drie": 0.66,
+      "logistic": 0.43,
+      "boosted_trees": 0.53
+     },
+     "0.5": {
+      "analog": 0.35,
+      "average_change": 0.35,
+      "trend": -0.63,
+      "seasonal_odds": -0.01,
+      "water_drie": 0.36,
+      "logistic": 0.22,
+      "boosted_trees": 0.34
+     }
+    },
+    "savings_plans": {
+     "90%": {
+      "promised": 0.9,
+      "cases": 1292,
+      "would_have_crossed": 549,
+      "ensemble_quantile": 0.62,
+      "plans": {
+       "water_drie": {
+        "held": 0.837,
+        "rescued": 0.616,
+        "water_vs_hindsight": 2.19
+       },
+       "ensemble_as_is": {
+        "held": 0.967,
+        "rescued": 0.923,
+        "water_vs_hindsight": 4.26
+       },
+       "average_path": {
+        "held": 0.781,
+        "rescued": 0.485,
+        "water_vs_hindsight": 1.5
+       },
+       "trend_path": {
+        "held": 0.796,
+        "rescued": 0.519,
+        "water_vs_hindsight": 2.76
+       },
+       "average_path_plus_margin": {
+        "held": 0.912,
+        "rescued": 0.792,
+        "water_vs_hindsight": 2.66
+       },
+       "trend_path_plus_margin": {
+        "held": 0.87,
+        "rescued": 0.694,
+        "water_vs_hindsight": 3.47
+       }
+      }
+     },
+     "80%": {
+      "promised": 0.8,
+      "cases": 1292,
+      "would_have_crossed": 549,
+      "ensemble_quantile": 0.5,
+      "plans": {
+       "water_drie": {
+        "held": 0.796,
+        "rescued": 0.521,
+        "water_vs_hindsight": 1.72
+       },
+       "ensemble_as_is": {
+        "held": 0.926,
+        "rescued": 0.827,
+        "water_vs_hindsight": 3.17
+       },
+       "average_path": {
+        "held": 0.781,
+        "rescued": 0.485,
+        "water_vs_hindsight": 1.5
+       },
+       "trend_path": {
+        "held": 0.796,
+        "rescued": 0.519,
+        "water_vs_hindsight": 2.76
+       },
+       "average_path_plus_margin": {
+        "held": 0.781,
+        "rescued": 0.485,
+        "water_vs_hindsight": 1.5
+       },
+       "trend_path_plus_margin": {
+        "held": 0.796,
+        "rescued": 0.519,
+        "water_vs_hindsight": 2.76
+       }
+      }
+     }
+    }
+   }
   }
+ },
+ "oroville_2021": {
+  "event": "Hyatt Powerplant taken offline for low lake level, 2021-08-05",
+  "elevation_ft": 641.39,
+  "warning_lead_days": {
+   "analog_90d": 62,
+   "analog_180d": 99,
+   "climatology_90d": 60,
+   "climatology_180d": 90,
+   "trend_90d": 54,
+   "trend_180d": 76
+  },
+  "planner": {
+   "line_af": 860339.0,
+   "until": "2021-10-31",
+   "plans": [
+    {
+     "asked_on": "2021-04-28",
+     "days": 186,
+     "needed_in_hindsight_per_day": 508,
+     "plan_90_percent": [
+      {
+       "start_in_days": 0,
+       "per_day": 4301,
+       "total": 799992
+      },
+      {
+       "start_in_days": 14,
+       "per_day": 4713,
+       "total": 810706
+      },
+      {
+       "start_in_days": 30,
+       "per_day": 5263,
+       "total": 821094
+      }
+     ]
+    },
+    {
+     "asked_on": "2021-06-04",
+     "days": 149,
+     "needed_in_hindsight_per_day": 704,
+     "plan_90_percent": [
+      {
+       "start_in_days": 0,
+       "per_day": 6602,
+       "total": 983713
+      },
+      {
+       "start_in_days": 14,
+       "per_day": 7795,
+       "total": 1052277
+      },
+      {
+       "start_in_days": 30,
+       "per_day": 10057,
+       "total": 1196814
+      }
+     ]
+    },
+    {
+     "asked_on": "2021-07-01",
+     "days": 122,
+     "needed_in_hindsight_per_day": 1030,
+     "plan_90_percent": [
+      {
+       "start_in_days": 0,
+       "per_day": 9291,
+       "total": 1133521
+      },
+      {
+       "start_in_days": 14,
+       "per_day": 14206,
+       "total": 1534262
+      },
+      {
+       "start_in_days": 30,
+       "per_day": null,
+       "total": null
+      }
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "month": "2021-01",
+     "opening": 1235504.0,
+     "gains": 27552.0,
+     "draws": 22407.0,
+     "closing": 1240649.0,
+     "change": 5145.0,
+     "usual_change": 129032.0,
+     "versus_usual": -123887.0
+    },
+    {
+     "month": "2021-02",
+     "opening": 1240649.0,
+     "gains": 107781.0,
+     "draws": -0.0,
+     "closing": 1348430.0,
+     "change": 107781.0,
+     "usual_change": 124165.0,
+     "versus_usual": -16384.0
+    },
+    {
+     "month": "2021-03",
+     "opening": 1348430.0,
+     "gains": 89319.0,
+     "draws": -0.0,
+     "closing": 1437749.0,
+     "change": 89319.0,
+     "usual_change": 227224.0,
+     "versus_usual": -137905.0
+    },
+    {
+     "month": "2021-04",
+     "opening": 1437749.0,
+     "gains": 60412.0,
+     "draws": 12289.0,
+     "closing": 1485872.0,
+     "change": 48123.0,
+     "usual_change": 242418.0,
+     "versus_usual": -194295.0
+    },
+    {
+     "month": "2021-05",
+     "opening": 1485872.0,
+     "gains": 4539.0,
+     "draws": 151655.0,
+     "closing": 1338756.0,
+     "change": -147116.0,
+     "usual_change": -10949.0,
+     "versus_usual": -136167.0
+    },
+    {
+     "month": "2021-06",
+     "opening": 1338756.0,
+     "gains": 0.0,
+     "draws": 218202.0,
+     "closing": 1120554.0,
+     "change": -218202.0,
+     "usual_change": -173413.0,
+     "versus_usual": -44789.0
+    },
+    {
+     "month": "2021-07",
+     "opening": 1120554.0,
+     "gains": 0.0,
+     "draws": 239056.0,
+     "closing": 881498.0,
+     "change": -239056.0,
+     "usual_change": -338267.0,
+     "versus_usual": 99211.0
+    },
+    {
+     "month": "2021-08",
+     "opening": 881498.0,
+     "gains": 0.0,
+     "draws": 82921.0,
+     "closing": 798577.0,
+     "change": -82921.0,
+     "usual_change": -267392.0,
+     "versus_usual": 184471.0
+    },
+    {
+     "month": "2021-09",
+     "opening": 798577.0,
+     "gains": 1051.0,
+     "draws": 11995.0,
+     "closing": 787633.0,
+     "change": -10944.0,
+     "usual_change": -123269.5,
+     "versus_usual": 112325.5
+    },
+    {
+     "month": "2021-10",
+     "opening": 787633.0,
+     "gains": 200289.0,
+     "draws": 5659.0,
+     "closing": 982263.0,
+     "change": 194630.0,
+     "usual_change": -93798.5,
+     "versus_usual": 288428.5
+    },
+    {
+     "month": "2021-11",
+     "opening": 982263.0,
+     "gains": 73341.0,
+     "draws": -0.0,
+     "closing": 1055604.0,
+     "change": 73341.0,
+     "usual_change": -34433.5,
+     "versus_usual": 107774.5
+    },
+    {
+     "month": "2021-12",
+     "opening": 1055604.0,
+     "gains": 312561.0,
+     "draws": -0.0,
+     "closing": 1368165.0,
+     "change": 312561.0,
+     "usual_change": 59648.0,
+     "versus_usual": 252913.0
+    }
+   ]
+  }
+ },
+ "india_2024": {
+  "issued_2024-03-28": {
+   "issue": "2024-03-28",
+   "target": "2024-05-30",
+   "weeks": 9,
+   "reservoirs": 139,
+   "events": 9,
+   "calibration": {
+    "window": "2024-01-25 -> 2024-03-28",
+    "mae_pct_points": {
+     "trend": 13.94,
+     "normal": 6.35
+    },
+    "point_forecast_used": "normal"
+   },
+   "cwc_flag": {
+    "brier": 0.1295,
+    "brier_skill_vs_base_rate": -1.138,
+    "caught": 5,
+    "of": 9,
+    "warnings": 19,
+    "false_warnings": 14
+   },
+   "trend": {
+    "brier": 0.2086,
+    "brier_skill_vs_base_rate": -2.445,
+    "caught": 4,
+    "of": 9,
+    "warnings": 28,
+    "false_warnings": 24
+   },
+   "normal": {
+    "brier": 0.0504,
+    "brier_skill_vs_base_rate": 0.168,
+    "caught": 3,
+    "of": 9,
+    "warnings": 4,
+    "false_warnings": 1
+   },
+   "water_drie": {
+    "brier": 0.0476,
+    "brier_skill_vs_base_rate": 0.214,
+    "caught": 3,
+    "of": 9,
+    "warnings": 4,
+    "false_warnings": 1
+   },
+   "events_list": [
+    {
+     "name": "ALMATTI",
+     "now_pct": 20.5,
+     "actual_pct": 3.6,
+     "p_water_drie": 0.227,
+     "cwc_flag": false,
+     "trend": false,
+     "normal": false
+    },
+    {
+     "name": "DIMBHE DAM",
+     "now_pct": 40.1,
+     "actual_pct": 4.0,
+     "p_water_drie": 0.227,
+     "cwc_flag": false,
+     "trend": true,
+     "normal": false
+    },
+    {
+     "name": "JAYAKWADI(PAITHAN)",
+     "now_pct": 22.0,
+     "actual_pct": 4.8,
+     "p_water_drie": 0.22,
+     "cwc_flag": true,
+     "trend": false,
+     "normal": false
+    },
+    {
+     "name": "KANDALERU",
+     "now_pct": 5.5,
+     "actual_pct": 4.0,
+     "p_water_drie": 0.647,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": true
+    },
+    {
+     "name": "MACHCHHU-II",
+     "now_pct": 35.2,
+     "actual_pct": 3.3,
+     "p_water_drie": 0.02,
+     "cwc_flag": false,
+     "trend": false,
+     "normal": false
+    },
+    {
+     "name": "MANIKDOH",
+     "now_pct": 8.7,
+     "actual_pct": 2.1,
+     "p_water_drie": 0.72,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": true
+    },
+    {
+     "name": "NANAK SAGAR",
+     "now_pct": 30.1,
+     "actual_pct": 0.0,
+     "p_water_drie": 0.667,
+     "cwc_flag": false,
+     "trend": false,
+     "normal": true
+    },
+    {
+     "name": "NARAYANPUR",
+     "now_pct": 10.3,
+     "actual_pct": 2.8,
+     "p_water_drie": 0.367,
+     "cwc_flag": true,
+     "trend": false,
+     "normal": false
+    },
+    {
+     "name": "URMODI",
+     "now_pct": 19.0,
+     "actual_pct": 4.8,
+     "p_water_drie": 0.133,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": false
+    }
+   ],
+   "top_false_alarms": [
+    {
+     "name": "TEHRI",
+     "now_pct": 21.9,
+     "actual_pct": 5.3,
+     "p_water_drie": 0.647
+    }
+   ]
+  },
+  "issued_2024-03-07": {
+   "issue": "2024-03-07",
+   "target": "2024-05-09",
+   "weeks": 9,
+   "reservoirs": 142,
+   "events": 8,
+   "calibration": {
+    "window": "2024-01-04 -> 2024-03-07",
+    "mae_pct_points": {
+     "trend": 19.26,
+     "normal": 7.19
+    },
+    "point_forecast_used": "normal"
+   },
+   "cwc_flag": {
+    "brier": 0.0915,
+    "brier_skill_vs_base_rate": -0.722,
+    "caught": 6,
+    "of": 8,
+    "warnings": 17,
+    "false_warnings": 11
+   },
+   "trend": {
+    "brier": 0.162,
+    "brier_skill_vs_base_rate": -2.047,
+    "caught": 6,
+    "of": 8,
+    "warnings": 27,
+    "false_warnings": 21
+   },
+   "normal": {
+    "brier": 0.0423,
+    "brier_skill_vs_base_rate": 0.205,
+    "caught": 2,
+    "of": 8,
+    "warnings": 2,
+    "false_warnings": 0
+   },
+   "water_drie": {
+    "brier": 0.0291,
+    "brier_skill_vs_base_rate": 0.453,
+    "caught": 2,
+    "of": 8,
+    "warnings": 2,
+    "false_warnings": 0
+   },
+   "events_list": [
+    {
+     "name": "CHANDAN DAM",
+     "now_pct": 7.1,
+     "actual_pct": 0.0,
+     "p_water_drie": 0.233,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": false
+    },
+    {
+     "name": "KADDAM (K.N.R.)",
+     "now_pct": 5.8,
+     "actual_pct": 0.0,
+     "p_water_drie": 0.76,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": true
+    },
+    {
+     "name": "KANDALERU",
+     "now_pct": 7.6,
+     "actual_pct": 4.0,
+     "p_water_drie": 0.307,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": false
+    },
+    {
+     "name": "MANIKDOH",
+     "now_pct": 30.9,
+     "actual_pct": 2.8,
+     "p_water_drie": 0.327,
+     "cwc_flag": false,
+     "trend": false,
+     "normal": false
+    },
+    {
+     "name": "NANAK SAGAR",
+     "now_pct": 30.1,
+     "actual_pct": 2.3,
+     "p_water_drie": 0.3,
+     "cwc_flag": false,
+     "trend": false,
+     "normal": false
+    },
+    {
+     "name": "NARAYANPUR",
+     "now_pct": 10.4,
+     "actual_pct": 3.1,
+     "p_water_drie": 0.433,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": false
+    },
+    {
+     "name": "SOMASILA",
+     "now_pct": 10.1,
+     "actual_pct": 0.9,
+     "p_water_drie": 0.32,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": false
+    },
+    {
+     "name": "TUNGABHADRA",
+     "now_pct": 6.7,
+     "actual_pct": 3.0,
+     "p_water_drie": 0.673,
+     "cwc_flag": true,
+     "trend": true,
+     "normal": true
+    }
+   ],
+   "top_false_alarms": []
+  }
+ }
 }
