@@ -1,0 +1,133 @@
+{
+ "years": "1996-2009 (design years only)",
+ "score": "Brier skill against the base rate; best of 9 settings per input set",
+ "input_sets": {
+  "snow": {
+   "mean_skill": 0.5266,
+   "by_horizon": {
+    "30d": 0.587,
+    "60d": 0.558,
+    "90d": 0.524,
+    "180d": 0.437
+   },
+   "settings": {
+    "ridge": 3,
+    "spread": 0.75
+   }
+  },
+  "snow+rain": {
+   "mean_skill": 0.5262,
+   "by_horizon": {
+    "30d": 0.597,
+    "60d": 0.557,
+    "90d": 0.519,
+    "180d": 0.432
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.75
+   }
+  },
+  "rain": {
+   "mean_skill": 0.5225,
+   "by_horizon": {
+    "30d": 0.606,
+    "60d": 0.554,
+    "90d": 0.509,
+    "180d": 0.421
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.5
+   }
+  },
+  "snow+rain+last_year": {
+   "mean_skill": 0.5182,
+   "by_horizon": {
+    "30d": 0.588,
+    "60d": 0.548,
+    "90d": 0.513,
+    "180d": 0.423
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.75
+   }
+  },
+  "snow+last_year": {
+   "mean_skill": 0.5164,
+   "by_horizon": {
+    "30d": 0.573,
+    "60d": 0.544,
+    "90d": 0.52,
+    "180d": 0.429
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.75
+   }
+  },
+  "snow+runoff+rain": {
+   "mean_skill": 0.4949,
+   "by_horizon": {
+    "30d": 0.545,
+    "60d": 0.525,
+    "90d": 0.491,
+    "180d": 0.418
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.75
+   }
+  },
+  "none": {
+   "mean_skill": 0.4938,
+   "by_horizon": {
+    "30d": 0.546,
+    "60d": 0.514,
+    "90d": 0.492,
+    "180d": 0.424
+   },
+   "settings": null
+  },
+  "snow+runoff": {
+   "mean_skill": 0.4916,
+   "by_horizon": {
+    "30d": 0.541,
+    "60d": 0.516,
+    "90d": 0.492,
+    "180d": 0.417
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.75
+   }
+  },
+  "last_year": {
+   "mean_skill": 0.4837,
+   "by_horizon": {
+    "30d": 0.528,
+    "60d": 0.503,
+    "90d": 0.484,
+    "180d": 0.419
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.75
+   }
+  },
+  "runoff": {
+   "mean_skill": 0.4715,
+   "by_horizon": {
+    "30d": 0.518,
+    "60d": 0.497,
+    "90d": 0.467,
+    "180d": 0.404
+   },
+   "settings": {
+    "ridge": 10,
+    "spread": 0.75
+   }
+  }
+ }
+}

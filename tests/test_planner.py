@@ -168,3 +168,21 @@ def test_browser_engine_gives_the_same_numbers_as_python(date, use_snow):
     assert js["cal"] == pytest.approx(np.interp([0, 0.1, 0.35, 1], [0.1, 0.3, 0.5], [0.05, 0.2, 0.6]).tolist())
     assert js["csv"]["x"] == pytest.approx([10, 11, 12, 13, 14, 15, 16, 17]) and js["csv"]["skipped"] == 2
     assert js["unpack"]["x"] == [500, 700, None, 600]
+
+
+def test_extra_inputs_use_complete_known_months_and_the_right_water_year():
+    from bench_inputs import previous_water_year, since_october
+    table = {(y, m): float(100 * (y - 1989) + m) for y in range(1989, 2009) for m in range(1, 13)}
+    years = [2005, 2006, 2007]
+
+    def expect(months):                                            # months as (year offset, month)
+        tot = [sum(table[y + o, m] for o, m in months) for y in [2008, *years]]
+        return tot[0] / np.mean(tot[1:])
+    day = lambda *d: dt.date(*d).toordinal()  # noqa: E731
+    assert since_october(table, day(2008, 3, 9), years)[0] == pytest.approx(expect([(-1, 10), (-1, 11), (-1, 12), (0, 1)]))
+    assert since_october(table, day(2008, 3, 12), years)[0] == pytest.approx(expect([(-1, 10), (-1, 11), (-1, 12), (0, 1), (0, 2)]))
+    assert since_october(table, day(2008, 1, 5), years)[0] == pytest.approx(expect([(-1, 10), (-1, 11)]))
+    assert since_october(table, day(2008, 10, 20), years) is None
+    assert since_october(table, day(2008, 11, 20), years)[0] == pytest.approx(expect([(0, 10)]))
+    assert previous_water_year(table, day(2008, 4, 1), years)[0] == pytest.approx(
+        expect([(-2, 10), (-2, 11), (-2, 12)] + [(-1, m) for m in range(1, 10)]))

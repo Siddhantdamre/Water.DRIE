@@ -2,6 +2,7 @@
 
   python -m drie.fetch cdec   # CDEC daily storage, 12 California reservoirs + Oroville elevation (~11 MB)
   python -m drie.fetch snow   # CDEC monthly snow surveys, 189 courses in 11 basins (~3 MB)
+  python -m drie.fetch inputs # CDEC monthly natural runoff and rain indices, for bench_inputs.py (~0.4 MB)
   python -m drie.fetch cwc    # CWC weekly bulletins Jan-Jun 2024 (26 PDFs, ~78 MB) + parse (needs pypdf)
 
 CDEC: California Data Exchange Center, Department of Water Resources (public data).
@@ -45,6 +46,14 @@ def snow() -> None:
         _get(SNOW.format(s=",".join(stations)), d / f"{basin}.csv")
 
 
+def inputs() -> None:
+    d = ROOT / "data" / "inputs"
+    d.mkdir(parents=True, exist_ok=True)
+    url = CDEC.replace("dur_code=D&Start=1985-01-01", "dur_code=M&Start=1984-10-01")
+    _get(url.format(s="SIS,FTO,TNL,SNS,TLG,MRC,AMF,KGF,YRS,MKM,SJF", n=65), d / "runoff.csv")
+    _get(url.format(s="8SI,5SI,6SI", n=2), d / "rain.csv")
+
+
 def cwc() -> None:
     from .cwc import parse_pdf
     d = ROOT / "data" / "cwc2024"
@@ -63,6 +72,6 @@ def cwc() -> None:
 
 
 if __name__ == "__main__":
-    for what in sys.argv[1:] or ["cdec", "snow", "cwc"]:
-        {"cdec": cdec, "snow": snow, "cwc": cwc}[what]()
+    for what in sys.argv[1:] or ["cdec", "snow", "inputs", "cwc"]:
+        {"cdec": cdec, "snow": snow, "inputs": inputs, "cwc": cwc}[what]()
         print("ok", what)

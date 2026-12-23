@@ -27,6 +27,8 @@ Brier score, lower is better; skill is against always forecasting the base rate.
 
 The snow design (strength of the correction, spread) was chosen on 1996–2009 from 20 settings and then tested once. The calibration correction is fitted separately for each horizon, which could make a longer window look safer than a shorter one; the browser planner takes the larger value.
 
+Official forecasts also use rain and river runoff, and research points to dry soils after a drought. None of the three improved on snow alone in 1996–2009, so they were left out: see [the research notes](docs/RESEARCH.md) and `bench_inputs.py`.
+
 ## Planning: how much must be saved?
 
 For one storage path, the smallest constant daily saving that keeps it above a line has an exact answer: the largest value of (line − storage on day k) / (days of saving by day k). `drie/plan.py` computes it for every replayed year; the saving for "at most 10% risk" is the 90% quantile.
@@ -123,7 +125,7 @@ Every number comes from `docs/results.json`, written by `python bench.py`.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q tests                                         # 25 tests; one group needs node
+python -m pytest -q tests                                         # 26 tests; one group needs node
 python bench.py                                                   # rewrites docs/results.json + docs/model.json, ~2 min
 python -m drie.predict --rainfall 10 --evaporation 6 --soil 0.1   # CLI prediction, no Streamlit
 python -m http.server -d docs 8000                                # interactive page at http://localhost:8000
@@ -178,6 +180,7 @@ docs/planner.html the planner; docs/engine.js is the same maths in JavaScript
 drie/cwc.py       CWC bulletin parser
 drie/fetch.py     downloads the real data
 bench_reservoir.py writes docs/results_reservoir.json
+bench_inputs.py   tests rain, runoff and dry-soil inputs; writes docs/results_inputs.json
 bench.py          writes docs/results.json and docs/model.json
 docs/index.html   interactive results page
 tests/            pytest suite (run in CI on Python 3.10 and 3.12)
