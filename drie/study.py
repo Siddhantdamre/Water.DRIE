@@ -21,9 +21,10 @@ def widen(paths: np.ndarray, factor: float, cap: float) -> np.ndarray:
     return np.clip(m + factor * (paths - m), 0, cap)
 
 
-def collect(series: dict[str, Series], frac: float, horizon: int, years: range, factor: float, step: int = 7) -> dict:
+def collect(series: dict[str, Series], frac: float, horizon: int, years: range, factor: float, step: int = 7,
+            snow: dict | None = None) -> dict:
     """Forecasts, outcome, ML features and savings plans for every case."""
-    rows, members, need = [], [], []
+    rows, members, with_snow, need = [], [], [], []
     codes = list(series)
     for code, s in series.items():
         cap = CAPACITY_AF[code]
@@ -39,6 +40,9 @@ def collect(series: dict[str, Series], frac: float, horizon: int, years: range, 
                 if len(raw) < 8:
                     continue
                 paths = widen(raw, factor, cap)
+                basin = (snow or {}).get(code)
+                known = basin.at(t, []) if basin else None
+                snowy = widen(analog_paths(s, t, horizon, analogs, basin), factor, cap) if known else paths
                 mean = np.clip(raw.mean(axis=0), 0, cap)
                 slope = np.polyfit(np.arange(30), past, 1)[0]
                 tr = now + slope * np.arange(1, horizon + 1)
@@ -53,14 +57,17 @@ def collect(series: dict[str, Series], frac: float, horizon: int, years: range, 
                 rows.append([codes.index(code), t, year, float(fut.min() <= line),
                              float((paths.min(axis=1) <= line).mean()), float(mean.min() <= line),
                              float(tr.min() <= line), (k + 0.5) / (n + 1),
-                             now / cap, slope * horizon / cap, np.sin(doy), np.cos(doy)])
+                             now / cap, slope * horizon / cap, np.sin(doy), np.cos(doy), float((snowy.min(axis=1) <= line).mean()),
+                             known[0] if known else np.nan])
                 members.append(required_saving(paths, line) / cap)
+                with_snow.append(required_saving(snowy, line) / cap)
                 need.append([required_saving(fut, line)[0] / cap, required_saving(mean, line)[0] / cap,
                              required_saving(tr, line)[0] / cap])
     a = np.array(rows)
     return {"code": a[:, 0].astype(int), "t": a[:, 1].astype(int), "year": a[:, 2].astype(int), "y": a[:, 3],
-            "p": dict(zip(METHODS, a[:, 4:8].T)), "X": np.column_stack([a[:, 8:12], np.eye(len(codes))[a[:, 0].astype(int)]]),
-            "members": members, "need": np.array(need)}
+            "p": {**dict(zip(METHODS, a[:, 4:8].T)), "snow_analog": a[:, 12]}, "snow": a[:, 13],
+            "X": np.column_stack([a[:, 8:12], np.nan_to_num(a[:, 13], nan=1.0), np.isfinite(a[:, 13]), np.eye(len(codes))[a[:, 0].astype(int)]]),
+            "members": members, "members_snow": with_snow, "need": np.array(need)}
 
 
 def add_trained(cal: dict, test: dict) -> None:
@@ -70,9 +77,11 @@ def add_trained(cal: dict, test: dict) -> None:
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
-    iso = IsotonicRegression(y_min=0, y_max=1, out_of_bounds="clip").fit(cal["p"]["analog"], cal["y"])
-    test["p"]["water_drie"] = iso.predict(test["p"]["analog"])
-    test["iso"] = [iso.X_thresholds_.tolist(), iso.y_thresholds_.tolist()]
+    test["iso"] = {}
+    for raw, name in (("snow_analog", "water_drie"), ("analog", "water_drie_no_snow")):
+        iso = IsotonicRegression(y_min=0, y_max=1, out_of_bounds="clip").fit(cal["p"][raw], cal["y"])
+        test["p"][name] = iso.predict(test["p"][raw])
+        test["iso"][name] = [iso.X_thresholds_.tolist(), iso.y_thresholds_.tolist()]
     lr = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(cal["X"], cal["y"])
     test["p"]["logistic"] = lr.predict_proba(test["X"])[:, 1]
     gb = HistGradientBoostingClassifier(max_depth=4, max_iter=150, learning_rate=0.05, early_stopping=False,
@@ -101,13 +110,17 @@ def crossings(series: dict[str, Series], frac: float, years: range, quiet: int =
     return out
 
 
-def bootstrap_years(test: dict, better: str, worse: str, n: int = 2000, seed: int = 0) -> list[float]:
+def bootstrap_years(test: dict, better: str, worse: str, n: int = 2000, seed: int = 0,
+                    only: np.ndarray | None = None) -> list[float]:
     """95% interval for Brier(worse) - Brier(better), resampling whole years. Above 0 = `better` wins."""
     rng = np.random.default_rng(seed)
     d = (test["p"][worse] - test["y"]) ** 2 - (test["p"][better] - test["y"]) ** 2
-    ys = np.unique(test["year"])
-    sums = np.array([d[test["year"] == y].sum() for y in ys])
-    cnt = np.array([(test["year"] == y).sum() for y in ys])
+    yr = test["year"]
+    if only is not None:
+        d, yr = d[only], yr[only]
+    ys = np.unique(yr)
+    sums = np.array([d[yr == y].sum() for y in ys])
+    cnt = np.array([(yr == y).sum() for y in ys])
     pick = rng.integers(0, len(ys), (n, len(ys)))
     return [round(float(q), 5) for q in np.quantile(sums[pick].sum(1) / cnt[pick].sum(1), [0.025, 0.975])]
 
@@ -117,8 +130,8 @@ def _watch(d: dict, watch: float) -> np.ndarray:
     return np.where(d["p"]["analog"] >= watch)[0]
 
 
-def _plans(d: dict, idx: np.ndarray, q: float) -> np.ndarray:
-    return np.array([np.quantile(d["members"][i], q, method="higher") for i in idx])
+def _plans(d: dict, idx: np.ndarray, q: float, which: str = "members") -> np.ndarray:
+    return np.array([np.quantile(d[which][i], q, method="higher") for i in idx])
 
 
 def plan_level(cal: dict, risk: float, watch: float = 0.1) -> float:
@@ -141,7 +154,8 @@ def plan_backtest(cal: dict, test: dict, risk: float, watch: float = 0.1) -> dic
     idx = _watch(test, watch)
     need = test["need"][idx]
     q = plan_level(cal, risk, watch)
-    plans = {"water_drie": _plans(test, idx, q), "ensemble_as_is": _plans(test, idx, 1 - risk),
+    plans = {"ensemble_with_snow": _plans(test, idx, 1 - risk, "members_snow"), "ensemble_no_snow": _plans(test, idx, 1 - risk),
+             "ensemble_no_snow_tuned": _plans(test, idx, q),
              "average_path": need[:, 1], "trend_path": need[:, 2],
              "average_path_plus_margin": need[:, 1] + margin(cal, 1, risk, watch),
              "trend_path_plus_margin": need[:, 2] + margin(cal, 2, risk, watch)}

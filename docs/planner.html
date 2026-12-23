@@ -30,7 +30,7 @@
 <body>
 <main>
   <h1>How much water must we save, and by when?</h1>
-  <p>Pick a reservoir and a line it must not cross. The planner replays every earlier year from the same date, then works out the daily saving that keeps the lake above the line.</p>
+  <p>Pick a reservoir and a line it must not cross. The planner replays every earlier year from the same date, corrects for this year's snow, then works out the daily saving that keeps the lake above the line.</p>
 
   <section aria-label="Question">
     <div class="grid">
@@ -40,6 +40,7 @@
       <label>Line, % of capacity <input id="line" type="number" min="1" max="99" step="0.1"></label>
       <label>Accepted risk of crossing <select id="risk"><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.2">20%</option><option value="0.5">50%</option></select></label>
     </div>
+    <label style="margin-top:12px;color:inherit"><input id="snow" type="checkbox" checked style="width:20px;min-height:20px;vertical-align:middle;margin-right:8px">Use mountain snow surveys <span class="muted" id="snowinfo"></span></label>
     <div class="presets">
       <button type="button" data-preset="ORO,2021-04-28,186,24.3">Oroville, spring 2021</button>
       <button type="button" data-preset="PNF,2022-05-15,90,30">Pine Flat, May 2022</button>
@@ -73,7 +74,7 @@
     <h2>The price of waiting</h2>
     <p>The same promise, started later.</p>
     <div class="scroll"><table id="wait"></table></div>
-    <p class="muted">In the 2010–2026 test on 12 reservoirs (30% line, 30 to 90 days), 90% plans held in 96–97% of cases, but asked for about four times the water that hindsight says was needed. Treat the figure as a cautious upper estimate. It assumes saved water stays in the lake.</p>
+    <p class="muted">In the 2010–2026 test on 12 reservoirs (30% line, 30 to 180 days), 90% plans held in 94–96% of cases, but asked for about four times the water that hindsight says was needed. Treat the figure as a cautious upper estimate. It assumes saved water stays in the lake.</p>
   </section>
 
   <section>
@@ -94,7 +95,7 @@
   </section>
   </div>
 
-  <p class="muted">Storage data: California Data Exchange Center. This is a planning aid built on past storage only; it knows nothing about snowpack, weather forecasts or changed operating rules. <a href="https://github.com/Siddhantdamre/Water.DRIE">Method, tests and limits</a> · <a href="index.html">Earlier synthetic-data audit</a></p>
+  <p class="muted">Storage and snow data: California Data Exchange Center. This is a planning aid built on past storage and snow surveys; it knows nothing about weather forecasts or changed operating rules. <a href="https://github.com/Siddhantdamre/Water.DRIE">Method, tests and limits</a> · <a href="index.html">Earlier synthetic-data audit</a></p>
 </main>
 <script src="planner_data.js"></script>
 <script src="engine.js"></script>
@@ -115,7 +116,7 @@ function table(node, head, rows) {
 function current() {
   const code = $("res").value;
   if (code === "OWN") return own;
-  if (!cache[code]) { const r = DATA.reservoirs[code]; cache[code] = { ...D.unpack(r), name: r.name, cap: r.capacity, unit: "acre-foot", units: "acre-feet", first: DATA.first_year, code }; }
+  if (!cache[code]) { const r = DATA.reservoirs[code]; cache[code] = { ...D.unpack(r), name: r.name, cap: r.capacity, snow: r.snow, unit: "acre-foot", units: "acre-feet", first: DATA.first_year, code }; }
   return cache[code];
 }
 function fail(msg) { $("error").textContent = msg; $("error").hidden = false; $("out").hidden = true; }
@@ -129,16 +130,24 @@ function update() {
   const day = D.toDay(date), line = (pct / 100) * s.cap, now = D.slice(s, day, 1);
   if (!now) return fail(`No storage reading for ${s.name} on ${nice(date)}. Data runs from ${nice(D.toIso(s.d0))} to ${nice(D.toIso(s.d0 + s.x.length - 1))}.`);
   if (now[0] <= line) return fail(`On that date ${s.name} was already at ${(100 * now[0] / s.cap).toFixed(1)}% of capacity on ${nice(date)}, at or below your line. Lower the line or pick another date.`);
-  const e = D.ensemble(s, day, H, DATA.factor, s.cap, s.first);
+  const useSnow = $("snow").checked && Boolean(s.snow), e = D.ensemble(s, day, H, DATA.factor, s.cap, s.first, useSnow ? s.snow : null);
+  $("snow").disabled = !s.snow;
+  $("snowinfo").textContent = !s.snow ? (s.code ? "(this lake is filled by pumps, so it has no snow basin)" : "(built-in reservoirs only)")
+    : !useSnow ? "" : e && e.snow ? `(${["February", "March", "April", "May"][e.snow.month - 2]} survey: ${Math.round(100 * e.snow.index)}% of normal)` : "(no survey known on this date, so not used)";
   if (!e) return fail("Fewer than 8 earlier years cover this window, so there is no forecast. Pick a later date.");
 
   const raw = D.chance(e.paths, line), need = D.requiredSaving(e.paths, line, 0), save = D.savingForRisk(need, risk);
-  const map = s.code && pct === 30 ? DATA.calibration[H] : null, p = map ? D.calibrate(map, raw) : raw;
-  $("verdict").textContent = `Chance that ${s.name} falls to ${pct}% of capacity by ${nice(D.toIso(day + H))}: ${pc(p)}. ` +
+  const maps = s.code && pct === 30 ? DATA.calibration[$("snow").checked ? "snow" : "plain"] : null, map = maps && maps[H];
+  // each window has its own correction; a longer window is never less risky than a shorter one inside it
+  const p = !map ? raw : Math.max(...Object.keys(maps).map(Number).filter((h) => h <= H).map((h) => {
+    const short = h === H ? e : D.ensemble(s, day, h, DATA.factor, s.cap, s.first, useSnow ? s.snow : null);
+    return short ? D.calibrate(maps[h], D.chance(short.paths, line)) : 0;
+  }));
+  $("verdict").textContent = `Chance that ${s.name} falls to ${pct}% of capacity by ${nice(D.toIso(day + H))}: ${pc(Math.max(p, 0.001))}. ` +
     (save > 0 ? `Saving ${vol(save)} ${s.units} a day from now keeps at least ${pc(1 - risk)} of the replayed years above it.` : `That is already within the ${pc(risk)} risk you accept, so no saving is needed.`);
   $("basis").textContent = map
     ? `${Math.round(raw * e.paths.length)} of ${e.paths.length} replayed years cross the line (${pc(raw)}); the chance shown is corrected for past over-confidence. The saving uses the replayed years directly.`
-    : `${Math.round(raw * e.paths.length)} of ${e.paths.length} replayed years cross the line. This share is uncorrected; in tests at a 30% line, high values were too high. The correction exists for the built-in reservoirs at 30% and 30, 60 or 90 days.`;
+    : `${Math.round(raw * e.paths.length)} of ${e.paths.length} replayed years cross the line. This share is uncorrected; in tests at a 30% line, high values were too high. The correction exists for the built-in reservoirs at 30% and 30, 60, 90 or 180 days.`;
   draw(s, day, H, line, e, save);
 
   const delays = [0, 7, 14, 30, 60].filter((d) => d < H);
@@ -214,7 +223,7 @@ addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidt
 function lastDay(s) { let i = s.x.length - 1; while (i > 0 && s.x[i] === null) i--; return D.toIso(s.d0 + i); }
 function preset(code, date, days, line) { $("res").value = code; $("date").value = date === "latest" ? lastDay(current()) : date; $("days").value = days; $("line").value = line; update(); }
 document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => preset(...b.dataset.preset.split(","))));
-["res", "date", "days", "line", "risk", "price", "loss"].forEach((id) => $(id).addEventListener("change", update));
+["snow", "res", "date", "days", "line", "risk", "price", "loss"].forEach((id) => $(id).addEventListener("change", update));
 $("file").addEventListener("change", async () => { if ($("file").files[0]) $("csv").value = await $("file").files[0].text(); });
 $("use").addEventListener("click", () => {
   try {

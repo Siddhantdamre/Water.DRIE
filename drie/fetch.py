@@ -1,6 +1,7 @@
 """Download the real data (not committed; data/ is gitignored).
 
   python -m drie.fetch cdec   # CDEC daily storage, 12 California reservoirs + Oroville elevation (~11 MB)
+  python -m drie.fetch snow   # CDEC monthly snow surveys, 189 courses in 11 basins (~3 MB)
   python -m drie.fetch cwc    # CWC weekly bulletins Jan-Jun 2024 (26 PDFs, ~78 MB) + parse (needs pypdf)
 
 CDEC: California Data Exchange Center, Department of Water Resources (public data).
@@ -14,9 +15,11 @@ import urllib.request
 from pathlib import Path
 
 from .reservoir import CAPACITY_AF
+from .snow import courses
 
 ROOT = Path(__file__).resolve().parents[1]
 CDEC = "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations={s}&SensorNums={n}&dur_code=D&Start=1985-01-01&End=2026-12-01"
+SNOW = "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations={s}&SensorNums=3&dur_code=M&Start=1985-01-01&End=2026-12-01"
 CWC = "https://cwc.gov.in/sites/default/files/{f}"
 
 
@@ -33,6 +36,13 @@ def cdec() -> None:
     for s in CAPACITY_AF:
         _get(CDEC.format(s=s, n=15), d / f"{s}.csv")
     _get(CDEC.format(s="ORO", n=6), d / "ORO_elev.csv")
+
+
+def snow() -> None:
+    d = ROOT / "data" / "snow"
+    d.mkdir(parents=True, exist_ok=True)
+    for basin, stations in courses().items():
+        _get(SNOW.format(s=",".join(stations)), d / f"{basin}.csv")
 
 
 def cwc() -> None:
@@ -53,6 +63,6 @@ def cwc() -> None:
 
 
 if __name__ == "__main__":
-    for what in sys.argv[1:] or ["cdec", "cwc"]:
-        {"cdec": cdec, "cwc": cwc}[what]()
+    for what in sys.argv[1:] or ["cdec", "snow", "cwc"]:
+        {"cdec": cdec, "snow": snow, "cwc": cwc}[what]()
         print("ok", what)

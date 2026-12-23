@@ -57,7 +57,21 @@
       "false_share": null,
       "warnings": 0
      },
+     "snow_analog": {
+      "brier": 0.0115,
+      "skill": 0.468,
+      "caught": 0.774,
+      "false_share": 0.379,
+      "warnings": 264
+     },
      "water_drie": {
+      "brier": 0.0108,
+      "skill": 0.502,
+      "caught": 0.731,
+      "false_share": 0.367,
+      "warnings": 245
+     },
+     "water_drie_no_snow": {
       "brier": 0.0111,
       "skill": 0.489,
       "caught": 0.608,
@@ -65,117 +79,179 @@
       "warnings": 188
      },
      "logistic": {
-      "brier": 0.0136,
-      "skill": 0.374,
-      "caught": 0.222,
-      "false_share": 0.145,
-      "warnings": 55
+      "brier": 0.0126,
+      "skill": 0.418,
+      "caught": 0.363,
+      "false_share": 0.245,
+      "warnings": 102
      },
      "boosted_trees": {
-      "brier": 0.0118,
-      "skill": 0.456,
-      "caught": 0.453,
-      "false_share": 0.213,
-      "warnings": 122
+      "brier": 0.0129,
+      "skill": 0.406,
+      "caught": 0.392,
+      "false_share": 0.239,
+      "warnings": 109
      }
     },
     "reliability": {
-     "analog": [
+     "snow_analog": [
       {
        "bin": "0-0.1",
-       "n": 9070,
+       "n": 9091,
        "forecast": 0.002,
        "observed": 0.002
       },
       {
        "bin": "0.1-0.3",
-       "n": 150,
-       "forecast": 0.189,
-       "observed": 0.12
+       "n": 134,
+       "forecast": 0.192,
+       "observed": 0.127
       },
       {
        "bin": "0.3-0.5",
-       "n": 69,
-       "forecast": 0.382,
-       "observed": 0.29
+       "n": 55,
+       "forecast": 0.392,
+       "observed": 0.2
       },
       {
        "bin": "0.5-0.7",
-       "n": 71,
-       "forecast": 0.585,
-       "observed": 0.423
+       "n": 66,
+       "forecast": 0.594,
+       "observed": 0.424
       },
       {
        "bin": "0.7-0.9",
-       "n": 79,
-       "forecast": 0.811,
-       "observed": 0.519
+       "n": 84,
+       "forecast": 0.809,
+       "observed": 0.476
       },
       {
        "bin": "0.9-1",
-       "n": 105,
-       "forecast": 0.973,
-       "observed": 0.829
+       "n": 114,
+       "forecast": 0.974,
+       "observed": 0.842
       }
      ],
      "water_drie": [
       {
        "bin": "0-0.1",
-       "n": 9265,
+       "n": 9258,
        "forecast": 0.001,
        "observed": 0.005
       },
       {
        "bin": "0.1-0.3",
-       "n": 46,
-       "forecast": 0.217,
-       "observed": 0.478
+       "n": 40,
+       "forecast": 0.182,
+       "observed": 0.3
       },
       {
        "bin": "0.3-0.5",
-       "n": 45,
-       "forecast": 0.41,
-       "observed": 0.4
+       "n": 1,
+       "forecast": 0.31,
+       "observed": 1.0
       },
       {
        "bin": "0.5-0.7",
-       "n": 50,
-       "forecast": 0.576,
-       "observed": 0.52
+       "n": 70,
+       "forecast": 0.552,
+       "observed": 0.343
       },
       {
        "bin": "0.7-0.9",
-       "n": 138,
-       "forecast": 0.856,
-       "observed": 0.746
+       "n": 175,
+       "forecast": 0.812,
+       "observed": 0.749
       }
      ]
     },
     "brier_gain_95_interval": {
      "analog": [
-      -0.00076,
-      0.00185
+      -0.00119,
+      0.00295
      ],
      "average_change": [
-      0.00108,
-      0.01
+      0.0008,
+      0.01116
      ],
      "trend": [
-      0.00677,
-      0.01508
+      0.0068,
+      0.01576
      ],
      "seasonal_odds": [
-      0.00661,
-      0.01469
+      0.00686,
+      0.01497
+     ],
+     "snow_analog": [
+      -0.00036,
+      0.00214
+     ],
+     "water_drie_no_snow": [
+      -0.00072,
+      0.00143
      ],
      "logistic": [
-      0.00034,
-      0.00488
+      0.00017,
+      0.00379
      ],
      "boosted_trees": [
-      -0.00088,
-      0.00235
+      0.0002,
+      0.00443
      ]
+    },
+    "when_a_survey_is_known": {
+     "cases": 5764,
+     "cases_that_crossed": 136,
+     "methods": {
+      "water_drie": {
+       "brier": 0.0106,
+       "skill": 0.54,
+       "caught": 0.809,
+       "false_share": 0.368,
+       "warnings": 174
+      },
+      "water_drie_no_snow": {
+       "brier": 0.0112,
+       "skill": 0.515,
+       "caught": 0.676,
+       "false_share": 0.319,
+       "warnings": 135
+      },
+      "boosted_trees": {
+       "brier": 0.0134,
+       "skill": 0.416,
+       "caught": 0.375,
+       "false_share": 0.073,
+       "warnings": 55
+      }
+     },
+     "gain_over_no_snow_95_interval": [
+      -0.00119,
+      0.00254
+     ],
+     "gain_over_boosted_trees_95_interval": [
+      -0.00012,
+      0.00655
+     ]
+    },
+    "gain_over_no_snow_by_year": {
+     "2010": 0.01,
+     "2011": -0.0,
+     "2012": -0.17,
+     "2013": -2.66,
+     "2014": 2.45,
+     "2015": 2.93,
+     "2016": 0.51,
+     "2017": -1.01,
+     "2018": -0.77,
+     "2019": -0.0,
+     "2020": -0.34,
+     "2021": 0.0,
+     "2022": -0.58,
+     "2023": 1.92,
+     "2024": 0.02,
+     "2025": -0.1,
+     "2026": 0.52
     },
     "value_by_cost_loss_ratio": {
      "0.05": {
@@ -183,36 +259,44 @@
       "average_change": 0.67,
       "trend": 0.74,
       "seasonal_odds": 0.12,
-      "water_drie": 0.84,
+      "snow_analog": 0.86,
+      "water_drie": 0.82,
+      "water_drie_no_snow": 0.84,
       "logistic": 0.71,
-      "boosted_trees": 0.74
+      "boosted_trees": 0.67
      },
      "0.1": {
       "analog": 0.78,
       "average_change": 0.64,
       "trend": 0.69,
       "seasonal_odds": 0.04,
-      "water_drie": 0.74,
-      "logistic": 0.65,
-      "boosted_trees": 0.66
+      "snow_analog": 0.77,
+      "water_drie": 0.73,
+      "water_drie_no_snow": 0.74,
+      "logistic": 0.64,
+      "boosted_trees": 0.58
      },
      "0.2": {
       "analog": 0.65,
       "average_change": 0.58,
       "trend": 0.59,
       "seasonal_odds": 0.01,
-      "water_drie": 0.67,
-      "logistic": 0.45,
-      "boosted_trees": 0.57
+      "snow_analog": 0.64,
+      "water_drie": 0.66,
+      "water_drie_no_snow": 0.67,
+      "logistic": 0.51,
+      "boosted_trees": 0.48
      },
      "0.5": {
       "analog": 0.29,
       "average_change": 0.27,
       "trend": 0.01,
       "seasonal_odds": 0.0,
-      "water_drie": 0.33,
-      "logistic": 0.18,
-      "boosted_trees": 0.33
+      "snow_analog": 0.3,
+      "water_drie": 0.31,
+      "water_drie_no_snow": 0.33,
+      "logistic": 0.25,
+      "boosted_trees": 0.27
      }
     },
     "savings_plans": {
@@ -222,15 +306,20 @@
       "would_have_crossed": 196,
       "ensemble_quantile": 0.56,
       "plans": {
-       "water_drie": {
-        "held": 0.835,
-        "rescued": 0.602,
-        "water_vs_hindsight": 1.73
+       "ensemble_with_snow": {
+        "held": 0.941,
+        "rescued": 0.857,
+        "water_vs_hindsight": 3.92
        },
-       "ensemble_as_is": {
+       "ensemble_no_snow": {
         "held": 0.962,
         "rescued": 0.908,
         "water_vs_hindsight": 4.15
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.835,
+        "rescued": 0.602,
+        "water_vs_hindsight": 1.73
        },
        "average_path": {
         "held": 0.781,
@@ -260,15 +349,20 @@
       "would_have_crossed": 196,
       "ensemble_quantile": 0.5,
       "plans": {
-       "water_drie": {
-        "held": 0.802,
-        "rescued": 0.52,
-        "water_vs_hindsight": 1.53
+       "ensemble_with_snow": {
+        "held": 0.899,
+        "rescued": 0.755,
+        "water_vs_hindsight": 2.89
        },
-       "ensemble_as_is": {
+       "ensemble_no_snow": {
         "held": 0.924,
         "rescued": 0.816,
         "water_vs_hindsight": 2.88
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.802,
+        "rescued": 0.52,
+        "water_vs_hindsight": 1.53
        },
        "average_path": {
         "held": 0.781,
@@ -326,7 +420,21 @@
       "false_share": 0.524,
       "warnings": 63
      },
+     "snow_analog": {
+      "brier": 0.0214,
+      "skill": 0.492,
+      "caught": 0.757,
+      "false_share": 0.344,
+      "warnings": 483
+     },
      "water_drie": {
+      "brier": 0.0201,
+      "skill": 0.524,
+      "caught": 0.757,
+      "false_share": 0.344,
+      "warnings": 483
+     },
+     "water_drie_no_snow": {
       "brier": 0.0213,
       "skill": 0.494,
       "caught": 0.554,
@@ -334,117 +442,179 @@
       "warnings": 321
      },
      "logistic": {
-      "brier": 0.0285,
-      "skill": 0.324,
-      "caught": 0.26,
-      "false_share": 0.148,
-      "warnings": 128
+      "brier": 0.027,
+      "skill": 0.359,
+      "caught": 0.42,
+      "false_share": 0.31,
+      "warnings": 255
      },
      "boosted_trees": {
-      "brier": 0.0226,
-      "skill": 0.465,
-      "caught": 0.446,
-      "false_share": 0.194,
-      "warnings": 232
+      "brier": 0.0213,
+      "skill": 0.494,
+      "caught": 0.458,
+      "false_share": 0.15,
+      "warnings": 226
      }
     },
     "reliability": {
-     "analog": [
+     "snow_analog": [
       {
        "bin": "0-0.1",
-       "n": 8579,
+       "n": 8663,
        "forecast": 0.003,
        "observed": 0.004
       },
       {
        "bin": "0.1-0.3",
-       "n": 315,
-       "forecast": 0.182,
-       "observed": 0.117
+       "n": 237,
+       "forecast": 0.184,
+       "observed": 0.177
       },
       {
        "bin": "0.3-0.5",
-       "n": 143,
-       "forecast": 0.381,
-       "observed": 0.343
+       "n": 117,
+       "forecast": 0.386,
+       "observed": 0.248
       },
       {
        "bin": "0.5-0.7",
        "n": 107,
-       "forecast": 0.577,
-       "observed": 0.43
+       "forecast": 0.599,
+       "observed": 0.449
       },
       {
        "bin": "0.7-0.9",
-       "n": 143,
+       "n": 136,
        "forecast": 0.815,
-       "observed": 0.566
+       "observed": 0.581
       },
       {
        "bin": "0.9-1",
-       "n": 213,
-       "forecast": 0.976,
-       "observed": 0.793
+       "n": 240,
+       "forecast": 0.975,
+       "observed": 0.792
       }
      ],
      "water_drie": [
       {
        "bin": "0-0.1",
-       "n": 8861,
-       "forecast": 0.003,
+       "n": 8865,
+       "forecast": 0.002,
        "observed": 0.007
       },
       {
        "bin": "0.1-0.3",
-       "n": 176,
-       "forecast": 0.171,
-       "observed": 0.358
+       "n": 144,
+       "forecast": 0.174,
+       "observed": 0.257
       },
       {
        "bin": "0.3-0.5",
-       "n": 142,
-       "forecast": 0.398,
-       "observed": 0.451
+       "n": 8,
+       "forecast": 0.41,
+       "observed": 0.375
       },
       {
        "bin": "0.5-0.7",
-       "n": 63,
-       "forecast": 0.685,
-       "observed": 0.524
+       "n": 198,
+       "forecast": 0.574,
+       "observed": 0.5
       },
       {
        "bin": "0.7-0.9",
-       "n": 258,
-       "forecast": 0.83,
-       "observed": 0.771
+       "n": 285,
+       "forecast": 0.819,
+       "observed": 0.765
       }
      ]
     },
     "brier_gain_95_interval": {
      "analog": [
-      -0.00078,
-      0.00381
+      -0.0005,
+      0.00618
      ],
      "average_change": [
-      0.00245,
-      0.0182
+      0.00325,
+      0.02046
      ],
      "trend": [
-      0.03409,
-      0.05125
+      0.03559,
+      0.05267
      ],
      "seasonal_odds": [
-      0.01177,
-      0.02464
+      0.0125,
+      0.02658
+     ],
+     "snow_analog": [
+      -0.00084,
+      0.00392
+     ],
+     "water_drie_no_snow": [
+      -0.00025,
+      0.00295
      ],
      "logistic": [
-      0.00345,
-      0.01164
+      0.0025,
+      0.01245
      ],
      "boosted_trees": [
-      -0.00186,
-      0.0049
+      -0.00238,
+      0.00575
      ]
+    },
+    "when_a_survey_is_known": {
+     "cases": 5764,
+     "cases_that_crossed": 287,
+     "methods": {
+      "water_drie": {
+       "brier": 0.0217,
+       "skill": 0.541,
+       "caught": 0.812,
+       "false_share": 0.344,
+       "warnings": 355
+      },
+      "water_drie_no_snow": {
+       "brier": 0.0239,
+       "skill": 0.495,
+       "caught": 0.568,
+       "false_share": 0.294,
+       "warnings": 231
+      },
+      "boosted_trees": {
+       "brier": 0.022,
+       "skill": 0.535,
+       "caught": 0.491,
+       "false_share": 0.078,
+       "warnings": 153
+      }
+     },
+     "gain_over_no_snow_95_interval": [
+      -0.00032,
+      0.0048
+     ],
+     "gain_over_boosted_trees_95_interval": [
+      -0.00489,
+      0.00731
+     ]
+    },
+    "gain_over_no_snow_by_year": {
+     "2010": 0.7,
+     "2011": 0.44,
+     "2012": 0.85,
+     "2013": -1.04,
+     "2014": 3.54,
+     "2015": -0.77,
+     "2016": 1.26,
+     "2017": -1.56,
+     "2018": -1.65,
+     "2019": 0.0,
+     "2020": -1.22,
+     "2021": 3.34,
+     "2022": 1.7,
+     "2023": 5.15,
+     "2024": -0.18,
+     "2025": -0.58,
+     "2026": 1.94
     },
     "value_by_cost_loss_ratio": {
      "0.05": {
@@ -452,36 +622,44 @@
       "average_change": 0.63,
       "trend": 0.66,
       "seasonal_odds": 0.4,
-      "water_drie": 0.84,
-      "logistic": 0.6,
-      "boosted_trees": 0.76
+      "snow_analog": 0.88,
+      "water_drie": 0.85,
+      "water_drie_no_snow": 0.84,
+      "logistic": 0.69,
+      "boosted_trees": 0.77
      },
      "0.1": {
       "analog": 0.77,
       "average_change": 0.61,
       "trend": 0.59,
       "seasonal_odds": 0.2,
+      "snow_analog": 0.81,
       "water_drie": 0.78,
-      "logistic": 0.49,
-      "boosted_trees": 0.68
+      "water_drie_no_snow": 0.78,
+      "logistic": 0.61,
+      "boosted_trees": 0.7
      },
      "0.2": {
       "analog": 0.66,
       "average_change": 0.56,
       "trend": 0.43,
       "seasonal_odds": 0.1,
-      "water_drie": 0.62,
-      "logistic": 0.41,
-      "boosted_trees": 0.56
+      "snow_analog": 0.68,
+      "water_drie": 0.66,
+      "water_drie_no_snow": 0.62,
+      "logistic": 0.43,
+      "boosted_trees": 0.61
      },
      "0.5": {
       "analog": 0.31,
       "average_change": 0.3,
       "trend": -0.44,
       "seasonal_odds": -0.01,
-      "water_drie": 0.34,
-      "logistic": 0.21,
-      "boosted_trees": 0.34
+      "snow_analog": 0.36,
+      "water_drie": 0.36,
+      "water_drie_no_snow": 0.34,
+      "logistic": 0.23,
+      "boosted_trees": 0.38
      }
     },
     "savings_plans": {
@@ -491,15 +669,20 @@
       "would_have_crossed": 382,
       "ensemble_quantile": 0.58,
       "plans": {
-       "water_drie": {
-        "held": 0.835,
-        "rescued": 0.602,
-        "water_vs_hindsight": 1.95
+       "ensemble_with_snow": {
+        "held": 0.946,
+        "rescued": 0.869,
+        "water_vs_hindsight": 3.99
        },
-       "ensemble_as_is": {
+       "ensemble_no_snow": {
         "held": 0.967,
         "rescued": 0.921,
         "water_vs_hindsight": 4.33
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.835,
+        "rescued": 0.602,
+        "water_vs_hindsight": 1.95
        },
        "average_path": {
         "held": 0.773,
@@ -529,15 +712,20 @@
       "would_have_crossed": 382,
       "ensemble_quantile": 0.5,
       "plans": {
-       "water_drie": {
-        "held": 0.799,
-        "rescued": 0.516,
-        "water_vs_hindsight": 1.66
+       "ensemble_with_snow": {
+        "held": 0.908,
+        "rescued": 0.777,
+        "water_vs_hindsight": 3.0
        },
-       "ensemble_as_is": {
+       "ensemble_no_snow": {
         "held": 0.934,
         "rescued": 0.84,
         "water_vs_hindsight": 3.06
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.799,
+        "rescued": 0.516,
+        "water_vs_hindsight": 1.66
        },
        "average_path": {
         "held": 0.773,
@@ -595,7 +783,21 @@
       "false_share": 0.51,
       "warnings": 208
      },
+     "snow_analog": {
+      "brier": 0.0317,
+      "skill": 0.486,
+      "caught": 0.713,
+      "false_share": 0.337,
+      "warnings": 670
+     },
      "water_drie": {
+      "brier": 0.0296,
+      "skill": 0.519,
+      "caught": 0.682,
+      "false_share": 0.315,
+      "warnings": 620
+     },
+     "water_drie_no_snow": {
       "brier": 0.0315,
       "skill": 0.489,
       "caught": 0.544,
@@ -603,117 +805,185 @@
       "warnings": 451
      },
      "logistic": {
-      "brier": 0.0424,
-      "skill": 0.312,
-      "caught": 0.281,
-      "false_share": 0.19,
-      "warnings": 216
+      "brier": 0.0398,
+      "skill": 0.355,
+      "caught": 0.421,
+      "false_share": 0.303,
+      "warnings": 376
      },
      "boosted_trees": {
-      "brier": 0.0356,
-      "skill": 0.423,
-      "caught": 0.446,
-      "false_share": 0.199,
-      "warnings": 347
+      "brier": 0.0318,
+      "skill": 0.484,
+      "caught": 0.486,
+      "false_share": 0.156,
+      "warnings": 359
      }
     },
     "reliability": {
-     "analog": [
+     "snow_analog": [
       {
        "bin": "0-0.1",
-       "n": 8153,
+       "n": 8248,
        "forecast": 0.004,
-       "observed": 0.009
+       "observed": 0.007
       },
       {
        "bin": "0.1-0.3",
-       "n": 420,
-       "forecast": 0.188,
-       "observed": 0.114
+       "n": 344,
+       "forecast": 0.179,
+       "observed": 0.174
       },
       {
        "bin": "0.3-0.5",
-       "n": 226,
-       "forecast": 0.389,
-       "observed": 0.305
+       "n": 183,
+       "forecast": 0.394,
+       "observed": 0.344
       },
       {
        "bin": "0.5-0.7",
-       "n": 157,
-       "forecast": 0.582,
-       "observed": 0.465
+       "n": 145,
+       "forecast": 0.58,
+       "observed": 0.407
       },
       {
        "bin": "0.7-0.9",
-       "n": 189,
-       "forecast": 0.819,
-       "observed": 0.63
+       "n": 186,
+       "forecast": 0.817,
+       "observed": 0.575
       },
       {
        "bin": "0.9-1",
-       "n": 300,
-       "forecast": 0.977,
-       "observed": 0.8
+       "n": 339,
+       "forecast": 0.978,
+       "observed": 0.82
       }
      ],
      "water_drie": [
       {
        "bin": "0-0.1",
-       "n": 8637,
-       "forecast": 0.007,
-       "observed": 0.016
+       "n": 8362,
+       "forecast": 0.004,
+       "observed": 0.009
       },
       {
        "bin": "0.1-0.3",
-       "n": 145,
-       "forecast": 0.236,
-       "observed": 0.359
+       "n": 397,
+       "forecast": 0.183,
+       "observed": 0.254
       },
       {
        "bin": "0.3-0.5",
-       "n": 212,
-       "forecast": 0.418,
-       "observed": 0.462
+       "n": 66,
+       "forecast": 0.37,
+       "observed": 0.333
       },
       {
        "bin": "0.5-0.7",
-       "n": 65,
-       "forecast": 0.6,
-       "observed": 0.662
+       "n": 231,
+       "forecast": 0.529,
+       "observed": 0.498
       },
       {
        "bin": "0.7-0.9",
-       "n": 386,
-       "forecast": 0.833,
-       "observed": 0.767
+       "n": 195,
+       "forecast": 0.78,
+       "observed": 0.738
+      },
+      {
+       "bin": "0.9-1",
+       "n": 194,
+       "forecast": 0.907,
+       "observed": 0.856
       }
      ]
     },
     "brier_gain_95_interval": {
      "analog": [
-      -0.00045,
-      0.00441
+      -0.0002,
+      0.00762
      ],
      "average_change": [
-      0.00381,
-      0.02027
+      0.00447,
+      0.02331
      ],
      "trend": [
-      0.06275,
-      0.0902
+      0.06554,
+      0.09202
      ],
      "seasonal_odds": [
-      0.01464,
-      0.03429
+      0.01595,
+      0.03695
+     ],
+     "snow_analog": [
+      -0.00082,
+      0.00588
+     ],
+     "water_drie_no_snow": [
+      -0.00035,
+      0.00426
      ],
      "logistic": [
-      0.00475,
-      0.01849
+      0.00423,
+      0.01807
      ],
      "boosted_trees": [
-      -0.00081,
-      0.0096
+      -0.00243,
+      0.00788
      ]
+    },
+    "when_a_survey_is_known": {
+     "cases": 5724,
+     "cases_that_crossed": 445,
+     "methods": {
+      "water_drie": {
+       "brier": 0.0355,
+       "skill": 0.504,
+       "caught": 0.706,
+       "false_share": 0.329,
+       "warnings": 468
+      },
+      "water_drie_no_snow": {
+       "brier": 0.0387,
+       "skill": 0.461,
+       "caught": 0.542,
+       "false_share": 0.281,
+       "warnings": 335
+      },
+      "boosted_trees": {
+       "brier": 0.0345,
+       "skill": 0.519,
+       "caught": 0.521,
+       "false_share": 0.144,
+       "warnings": 271
+      }
+     },
+     "gain_over_no_snow_95_interval": [
+      -0.00046,
+      0.00687
+     ],
+     "gain_over_boosted_trees_95_interval": [
+      -0.00678,
+      0.00586
+     ]
+    },
+    "gain_over_no_snow_by_year": {
+     "2010": 1.09,
+     "2011": 3.07,
+     "2012": 1.14,
+     "2013": -3.69,
+     "2014": 4.85,
+     "2015": -1.86,
+     "2016": 0.47,
+     "2017": -1.12,
+     "2018": -1.63,
+     "2019": -0.08,
+     "2020": -0.76,
+     "2021": 4.46,
+     "2022": 3.29,
+     "2023": 7.59,
+     "2024": -0.58,
+     "2025": 0.09,
+     "2026": 1.56
     },
     "value_by_cost_loss_ratio": {
      "0.05": {
@@ -721,36 +991,44 @@
       "average_change": 0.5,
       "trend": 0.44,
       "seasonal_odds": 0.38,
-      "water_drie": 0.74,
-      "logistic": 0.47,
-      "boosted_trees": 0.67
+      "snow_analog": 0.82,
+      "water_drie": 0.78,
+      "water_drie_no_snow": 0.74,
+      "logistic": 0.56,
+      "boosted_trees": 0.69
      },
      "0.1": {
       "analog": 0.75,
       "average_change": 0.61,
       "trend": 0.51,
       "seasonal_odds": 0.3,
-      "water_drie": 0.73,
-      "logistic": 0.51,
-      "boosted_trees": 0.66
+      "snow_analog": 0.8,
+      "water_drie": 0.78,
+      "water_drie_no_snow": 0.73,
+      "logistic": 0.56,
+      "boosted_trees": 0.7
      },
      "0.2": {
       "analog": 0.63,
       "average_change": 0.57,
       "trend": 0.33,
       "seasonal_odds": 0.15,
-      "water_drie": 0.66,
-      "logistic": 0.43,
-      "boosted_trees": 0.53
+      "snow_analog": 0.68,
+      "water_drie": 0.69,
+      "water_drie_no_snow": 0.66,
+      "logistic": 0.44,
+      "boosted_trees": 0.6
      },
      "0.5": {
       "analog": 0.35,
       "average_change": 0.35,
       "trend": -0.63,
       "seasonal_odds": -0.01,
-      "water_drie": 0.36,
-      "logistic": 0.22,
-      "boosted_trees": 0.34
+      "snow_analog": 0.35,
+      "water_drie": 0.37,
+      "water_drie_no_snow": 0.36,
+      "logistic": 0.24,
+      "boosted_trees": 0.4
      }
     },
     "savings_plans": {
@@ -760,15 +1038,20 @@
       "would_have_crossed": 549,
       "ensemble_quantile": 0.62,
       "plans": {
-       "water_drie": {
-        "held": 0.837,
-        "rescued": 0.616,
-        "water_vs_hindsight": 2.19
+       "ensemble_with_snow": {
+        "held": 0.957,
+        "rescued": 0.9,
+        "water_vs_hindsight": 3.94
        },
-       "ensemble_as_is": {
+       "ensemble_no_snow": {
         "held": 0.967,
         "rescued": 0.923,
         "water_vs_hindsight": 4.26
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.837,
+        "rescued": 0.616,
+        "water_vs_hindsight": 2.19
        },
        "average_path": {
         "held": 0.781,
@@ -798,15 +1081,20 @@
       "would_have_crossed": 549,
       "ensemble_quantile": 0.5,
       "plans": {
-       "water_drie": {
-        "held": 0.796,
-        "rescued": 0.521,
-        "water_vs_hindsight": 1.72
+       "ensemble_with_snow": {
+        "held": 0.916,
+        "rescued": 0.803,
+        "water_vs_hindsight": 3.05
        },
-       "ensemble_as_is": {
+       "ensemble_no_snow": {
         "held": 0.926,
         "rescued": 0.827,
         "water_vs_hindsight": 3.17
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.796,
+        "rescued": 0.521,
+        "water_vs_hindsight": 1.72
        },
        "average_path": {
         "held": 0.781,
@@ -831,6 +1119,369 @@
       }
      }
     }
+   },
+   "180d": {
+    "cases": 9306,
+    "cases_that_crossed": 1150,
+    "methods": {
+     "analog": {
+      "brier": 0.0613,
+      "skill": 0.434,
+      "caught": 0.664,
+      "false_share": 0.321,
+      "warnings": 1126
+     },
+     "average_change": {
+      "brier": 0.0819,
+      "skill": 0.244,
+      "caught": 0.603,
+      "false_share": 0.306,
+      "warnings": 1000
+     },
+     "trend": {
+      "brier": 0.24,
+      "skill": -1.216,
+      "caught": 0.477,
+      "false_share": 0.749,
+      "warnings": 2179
+     },
+     "seasonal_odds": {
+      "brier": 0.0952,
+      "skill": 0.121,
+      "caught": 0.187,
+      "false_share": 0.547,
+      "warnings": 475
+     },
+     "snow_analog": {
+      "brier": 0.0565,
+      "skill": 0.478,
+      "caught": 0.681,
+      "false_share": 0.317,
+      "warnings": 1147
+     },
+     "water_drie": {
+      "brier": 0.0549,
+      "skill": 0.493,
+      "caught": 0.659,
+      "false_share": 0.287,
+      "warnings": 1063
+     },
+     "water_drie_no_snow": {
+      "brier": 0.0589,
+      "skill": 0.456,
+      "caught": 0.488,
+      "false_share": 0.212,
+      "warnings": 712
+     },
+     "logistic": {
+      "brier": 0.0686,
+      "skill": 0.367,
+      "caught": 0.506,
+      "false_share": 0.249,
+      "warnings": 775
+     },
+     "boosted_trees": {
+      "brier": 0.0719,
+      "skill": 0.336,
+      "caught": 0.534,
+      "false_share": 0.338,
+      "warnings": 927
+     }
+    },
+    "reliability": {
+     "snow_analog": [
+      {
+       "bin": "0-0.1",
+       "n": 7157,
+       "forecast": 0.005,
+       "observed": 0.016
+      },
+      {
+       "bin": "0.1-0.3",
+       "n": 705,
+       "forecast": 0.183,
+       "observed": 0.218
+      },
+      {
+       "bin": "0.3-0.5",
+       "n": 297,
+       "forecast": 0.392,
+       "observed": 0.33
+      },
+      {
+       "bin": "0.5-0.7",
+       "n": 310,
+       "forecast": 0.59,
+       "observed": 0.381
+      },
+      {
+       "bin": "0.7-0.9",
+       "n": 246,
+       "forecast": 0.8,
+       "observed": 0.699
+      },
+      {
+       "bin": "0.9-1",
+       "n": 591,
+       "forecast": 0.976,
+       "observed": 0.834
+      }
+     ],
+     "water_drie": [
+      {
+       "bin": "0-0.1",
+       "n": 7186,
+       "forecast": 0.009,
+       "observed": 0.016
+      },
+      {
+       "bin": "0.1-0.3",
+       "n": 774,
+       "forecast": 0.17,
+       "observed": 0.231
+      },
+      {
+       "bin": "0.3-0.5",
+       "n": 283,
+       "forecast": 0.347,
+       "observed": 0.343
+      },
+      {
+       "bin": "0.5-0.7",
+       "n": 590,
+       "forecast": 0.545,
+       "observed": 0.59
+      },
+      {
+       "bin": "0.9-1",
+       "n": 473,
+       "forecast": 0.919,
+       "observed": 0.867
+      }
+     ]
+    },
+    "brier_gain_95_interval": {
+     "analog": [
+      0.0013,
+      0.01119
+     ],
+     "average_change": [
+      0.01578,
+      0.03996
+     ],
+     "trend": [
+      0.16366,
+      0.20875
+     ],
+     "seasonal_odds": [
+      0.02268,
+      0.06501
+     ],
+     "snow_analog": [
+      -0.00088,
+      0.00404
+     ],
+     "water_drie_no_snow": [
+      0.00094,
+      0.00765
+     ],
+     "logistic": [
+      0.00179,
+      0.03009
+     ],
+     "boosted_trees": [
+      0.00386,
+      0.0336
+     ]
+    },
+    "when_a_survey_is_known": {
+     "cases": 5597,
+     "cases_that_crossed": 856,
+     "methods": {
+      "water_drie": {
+       "brier": 0.0686,
+       "skill": 0.471,
+       "caught": 0.65,
+       "false_share": 0.291,
+       "warnings": 784
+      },
+      "water_drie_no_snow": {
+       "brier": 0.0759,
+       "skill": 0.414,
+       "caught": 0.474,
+       "false_share": 0.258,
+       "warnings": 547
+      },
+      "boosted_trees": {
+       "brier": 0.0895,
+       "skill": 0.309,
+       "caught": 0.565,
+       "false_share": 0.368,
+       "warnings": 766
+      }
+     },
+     "gain_over_no_snow_95_interval": [
+      0.00223,
+      0.01323
+     ],
+     "gain_over_boosted_trees_95_interval": [
+      0.00214,
+      0.04452
+     ]
+    },
+    "gain_over_no_snow_by_year": {
+     "2010": -1.02,
+     "2011": 2.27,
+     "2012": 5.08,
+     "2013": -4.58,
+     "2014": 9.01,
+     "2015": 2.54,
+     "2016": -1.76,
+     "2017": -0.64,
+     "2018": 0.4,
+     "2019": 0.51,
+     "2020": 1.1,
+     "2021": 11.23,
+     "2022": 2.0,
+     "2023": 7.52,
+     "2024": -0.02,
+     "2025": 1.92,
+     "2026": 1.68
+    },
+    "value_by_cost_loss_ratio": {
+     "0.05": {
+      "analog": 0.56,
+      "average_change": -0.1,
+      "trend": -0.6,
+      "seasonal_odds": 0.22,
+      "snow_analog": 0.63,
+      "water_drie": 0.62,
+      "water_drie_no_snow": 0.56,
+      "logistic": 0.07,
+      "boosted_trees": 0.33
+     },
+     "0.1": {
+      "analog": 0.67,
+      "average_change": 0.46,
+      "trend": 0.14,
+      "seasonal_odds": 0.32,
+      "snow_analog": 0.74,
+      "water_drie": 0.74,
+      "water_drie_no_snow": 0.67,
+      "logistic": 0.45,
+      "boosted_trees": 0.54
+     },
+     "0.2": {
+      "analog": 0.62,
+      "average_change": 0.54,
+      "trend": 0.12,
+      "seasonal_odds": 0.23,
+      "snow_analog": 0.68,
+      "water_drie": 0.68,
+      "water_drie_no_snow": 0.62,
+      "logistic": 0.49,
+      "boosted_trees": 0.52
+     },
+     "0.5": {
+      "analog": 0.35,
+      "average_change": 0.34,
+      "trend": -0.94,
+      "seasonal_odds": -0.04,
+      "snow_analog": 0.36,
+      "water_drie": 0.39,
+      "water_drie_no_snow": 0.36,
+      "logistic": 0.34,
+      "boosted_trees": 0.26
+     }
+    },
+    "savings_plans": {
+     "90%": {
+      "promised": 0.9,
+      "cases": 2211,
+      "would_have_crossed": 988,
+      "ensemble_quantile": 0.78,
+      "plans": {
+       "ensemble_with_snow": {
+        "held": 0.964,
+        "rescued": 0.919,
+        "water_vs_hindsight": 4.01
+       },
+       "ensemble_no_snow": {
+        "held": 0.958,
+        "rescued": 0.907,
+        "water_vs_hindsight": 4.1
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.906,
+        "rescued": 0.79,
+        "water_vs_hindsight": 3.05
+       },
+       "average_path": {
+        "held": 0.763,
+        "rescued": 0.471,
+        "water_vs_hindsight": 1.49
+       },
+       "trend_path": {
+        "held": 0.75,
+        "rescued": 0.44,
+        "water_vs_hindsight": 3.13
+       },
+       "average_path_plus_margin": {
+        "held": 0.926,
+        "rescued": 0.834,
+        "water_vs_hindsight": 2.95
+       },
+       "trend_path_plus_margin": {
+        "held": 0.914,
+        "rescued": 0.807,
+        "water_vs_hindsight": 5.23
+       }
+      }
+     },
+     "80%": {
+      "promised": 0.8,
+      "cases": 2211,
+      "would_have_crossed": 988,
+      "ensemble_quantile": 0.51,
+      "plans": {
+       "ensemble_with_snow": {
+        "held": 0.915,
+        "rescued": 0.811,
+        "water_vs_hindsight": 3.12
+       },
+       "ensemble_no_snow": {
+        "held": 0.912,
+        "rescued": 0.803,
+        "water_vs_hindsight": 3.16
+       },
+       "ensemble_no_snow_tuned": {
+        "held": 0.791,
+        "rescued": 0.532,
+        "water_vs_hindsight": 1.81
+       },
+       "average_path": {
+        "held": 0.763,
+        "rescued": 0.471,
+        "water_vs_hindsight": 1.49
+       },
+       "trend_path": {
+        "held": 0.75,
+        "rescued": 0.44,
+        "water_vs_hindsight": 3.13
+       },
+       "average_path_plus_margin": {
+        "held": 0.822,
+        "rescued": 0.601,
+        "water_vs_hindsight": 1.89
+       },
+       "trend_path_plus_margin": {
+        "held": 0.789,
+        "rescued": 0.527,
+        "water_vs_hindsight": 3.39
+       }
+      }
+     }
+    }
    }
   }
  },
@@ -843,7 +1494,9 @@
    "climatology_90d": 60,
    "climatology_180d": 90,
    "trend_90d": 54,
-   "trend_180d": 76
+   "trend_180d": 76,
+   "analog_with_snow_90d": 73,
+   "analog_with_snow_180d": 100
   },
   "planner": {
    "line_af": 860339.0,
@@ -853,67 +1506,139 @@
      "asked_on": "2021-04-28",
      "days": 186,
      "needed_in_hindsight_per_day": 508,
-     "plan_90_percent": [
-      {
-       "start_in_days": 0,
-       "per_day": 4301,
-       "total": 799992
-      },
-      {
-       "start_in_days": 14,
-       "per_day": 4713,
-       "total": 810706
-      },
-      {
-       "start_in_days": 30,
-       "per_day": 5263,
-       "total": 821094
-      }
-     ]
+     "snow_share_of_normal": 0.75,
+     "with_snow": {
+      "chance": 0.879,
+      "plan_90_percent": [
+       {
+        "start_in_days": 0,
+        "per_day": 4368,
+        "total": 812424
+       },
+       {
+        "start_in_days": 14,
+        "per_day": 4828,
+        "total": 830355
+       },
+       {
+        "start_in_days": 30,
+        "per_day": 5488,
+        "total": 856103
+       }
+      ]
+     },
+     "no_snow": {
+      "chance": 0.788,
+      "plan_90_percent": [
+       {
+        "start_in_days": 0,
+        "per_day": 4301,
+        "total": 799992
+       },
+       {
+        "start_in_days": 14,
+        "per_day": 4713,
+        "total": 810706
+       },
+       {
+        "start_in_days": 30,
+        "per_day": 5263,
+        "total": 821094
+       }
+      ]
+     }
     },
     {
      "asked_on": "2021-06-04",
      "days": 149,
      "needed_in_hindsight_per_day": 704,
-     "plan_90_percent": [
-      {
-       "start_in_days": 0,
-       "per_day": 6602,
-       "total": 983713
-      },
-      {
-       "start_in_days": 14,
-       "per_day": 7795,
-       "total": 1052277
-      },
-      {
-       "start_in_days": 30,
-       "per_day": 10057,
-       "total": 1196814
-      }
-     ]
+     "snow_share_of_normal": 0.38,
+     "with_snow": {
+      "chance": 1.0,
+      "plan_90_percent": [
+       {
+        "start_in_days": 0,
+        "per_day": 7417,
+        "total": 1105142
+       },
+       {
+        "start_in_days": 14,
+        "per_day": 8895,
+        "total": 1200878
+       },
+       {
+        "start_in_days": 30,
+        "per_day": 12213,
+        "total": 1453301
+       }
+      ]
+     },
+     "no_snow": {
+      "chance": 1.0,
+      "plan_90_percent": [
+       {
+        "start_in_days": 0,
+        "per_day": 6602,
+        "total": 983713
+       },
+       {
+        "start_in_days": 14,
+        "per_day": 7795,
+        "total": 1052277
+       },
+       {
+        "start_in_days": 30,
+        "per_day": 10057,
+        "total": 1196814
+       }
+      ]
+     }
     },
     {
      "asked_on": "2021-07-01",
      "days": 122,
      "needed_in_hindsight_per_day": 1030,
-     "plan_90_percent": [
-      {
-       "start_in_days": 0,
-       "per_day": 9291,
-       "total": 1133521
-      },
-      {
-       "start_in_days": 14,
-       "per_day": 14206,
-       "total": 1534262
-      },
-      {
-       "start_in_days": 30,
-       "per_day": null,
-       "total": null
-      }
-     ]
+     "snow_share_of_normal": 0.38,
+     "with_snow": {
+      "chance": 1.0,
+      "plan_90_percent": [
+       {
+        "start_in_days": 0,
+        "per_day": 10459,
+        "total": 1275983
+       },
+       {
+        "start_in_days": 14,
+        "per_day": 16540,
+        "total": 1786299
+       },
+       {
+        "start_in_days": 30,
+        "per_day": null,
+        "total": null
+       }
+      ]
+     },
+     "no_snow": {
+      "chance": 1.0,
+      "plan_90_percent": [
+       {
+        "start_in_days": 0,
+        "per_day": 9291,
+        "total": 1133521
+       },
+       {
+        "start_in_days": 14,
+        "per_day": 14206,
+        "total": 1534262
+       },
+       {
+        "start_in_days": 30,
+        "per_day": null,
+        "total": null
+       }
+      ]
+     }
     }
    ],
    "ledger": [

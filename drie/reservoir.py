@@ -21,6 +21,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .snow import adjust
+
 CAPACITY_AF = {  # official capacities, thousand acre-feet * 1000
     "SHA": 4552000, "ORO": 3537577, "CLE": 2447650, "NML": 2400000, "SNL": 2041000, "DNP": 2030000,
     "EXC": 1024600, "FOL": 977000, "PNF": 1000000, "BUL": 966000, "CMN": 417120, "MIL": 520500,
@@ -160,25 +162,30 @@ def _same_day(year: int, ref: dt.date) -> int:
     return dt.date(year, ref.month, day).toordinal()
 
 
-def analog_paths(s: Series, t: int, horizon: int, years: list[int]) -> np.ndarray:
-    """One path per analog year: s(t) + (s_y(a+k) - s_y(a)), k = 1..horizon."""
+def analog_paths(s: Series, t: int, horizon: int, years: list[int], snow=None, ridge: float = 3.0) -> np.ndarray:
+    """One path per analog year: s(t) + (s_y(a+k) - s_y(a)), k = 1..horizon.
+    With `snow` (drie.snow.Snow), each path is moved to this year's snowpack when a survey is known."""
     now = s.live_at(t)
     ref = dt.date.fromordinal(t)
-    paths = []
+    paths, used = [], []
     for y in years:
         a = _same_day(y, ref)
         w = s.window(a, horizon + 1)
         if np.isnan(w).any():
             continue
         paths.append(now + (w[1:] - w[0]))
-    return np.array(paths)
+        used.append(y)
+    paths = np.array(paths)
+    known = snow.at(t, used) if snow is not None and used else None
+    return paths if known is None else adjust(paths, known[1], known[0], ridge)
 
 
-def forecast(s: Series, t: int, horizon: int, thr: float, cap: float, years: list[int], inflate: float = 1.0) -> dict:
+def forecast(s: Series, t: int, horizon: int, thr: float, cap: float, years: list[int], inflate: float = 1.0,
+             snow=None) -> dict:
     """P(min level over the next `horizon` days <= thr) by three methods."""
     now = s.live_at(t)
     out = {"now": now}
-    paths = analog_paths(s, t, horizon, years)
+    paths = analog_paths(s, t, horizon, years, snow)
     if len(paths) >= 8:
         mean = paths.mean(axis=0)
         wide = np.clip(mean + inflate * (paths - mean), 0, cap)
@@ -192,13 +199,13 @@ def forecast(s: Series, t: int, horizon: int, thr: float, cap: float, years: lis
 
 
 def first_warning(s: Series, crossing: int, thr: float, cap: float, horizon: int, method: str,
-                  inflate: float, start: int, first_analog_year: int = 1986, p_warn: float = 0.5) -> int | None:
+                  inflate: float, start: int, first_analog_year: int = 1986, p_warn: float = 0.5, snow=None) -> int | None:
     """Earliest day from which `method` warned every day until the crossing (days of lead)."""
     year = dt.date.fromordinal(crossing).year
     years = list(range(first_analog_year, year))
     lead = None
     for t in range(start, crossing):
-        f = forecast(s, t, horizon, thr, cap, years, inflate)
+        f = forecast(s, t, horizon, thr, cap, years, inflate, snow)
         ok = f.get(method, 0) >= p_warn
         if ok and lead is None:
             lead = crossing - t

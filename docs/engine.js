@@ -21,18 +21,60 @@
     return w.some((v) => v === null || !Number.isFinite(v)) ? null : w;
   }
 
-  function ensemble(s, day, horizon, factor, cap, firstYear) {
+  // snow: the same rules as drie/snow.py
+  const RELEASE_MONTHS = [2, 3, 4, 5], MIN_COURSES = 3, MIN_YEARS = 8;
+  function snowIndex(sn, year, mi, before, knownBy) {
+    if (year < sn.first || year > sn.last) return null;
+    const at = (y) => (y - sn.first) * 4 + mi, first = Math.round(Date.UTC(year, RELEASE_MONTHS[mi] - 1, 1) / DAY);
+    let have = 0, normal = 0, n = 0;
+    for (const [inches, known] of Object.values(sn.courses)) {
+      const v = inches[at(year)];
+      if (v === null || (knownBy !== undefined && first + known[at(year)] > knownBy)) continue;
+      let sum = 0, k = 0;
+      for (let y = sn.first; y < before && y <= sn.last; y++) { const u = inches[at(y)]; if (u !== null) { sum += u; k++; } }
+      if (k < MIN_YEARS || sum <= 0) continue;
+      have += v; normal += sum / k; n++;
+    }
+    return n < MIN_COURSES ? null : have / normal;
+  }
+  function snowAt(sn, day, years) {
+    const d = new Date(day * DAY), year = d.getUTCFullYear();
+    if (!sn || d.getUTCMonth() > 8) return null;
+    for (let mi = 3; mi >= 0; mi--) {
+      const now = snowIndex(sn, year, mi, year, day);
+      if (now !== null) return { now, month: RELEASE_MONTHS[mi], past: years.map((y) => snowIndex(sn, y, mi, year)) };
+    }
+    return null;
+  }
+  function adjustForSnow(paths, past, now, ridge) {
+    const keep = past.map((v, i) => (v === null ? -1 : i)).filter((i) => i >= 0), n = keep.length;
+    if (n < 8) return null;
+    const p = keep.map((i) => paths[i]), s = keep.map((i) => past[i]), m = s.reduce((a, b) => a + b, 0) / n, z = s.map((v) => v - m);
+    const zz = z.reduce((a, b) => a + b * b, 0), out = p.map((r) => r.slice());
+    for (let k = 0; k < p[0].length; k++) {
+      let zp = 0;
+      for (let i = 0; i < n; i++) zp += z[i] * p[i][k];          // z sums to zero, so the mean of p drops out
+      const slope = zp / (zz + (ridge * zz) / n + 1e-12);
+      for (let i = 0; i < n; i++) out[i][k] += (now - s[i]) * slope;
+    }
+    return { paths: out, keep };
+  }
+
+  function ensemble(s, day, horizon, factor, cap, firstYear, snow, ridge = 3) {
     const now = slice(s, day, 1);
     if (!now) return null;
-    const year = new Date(day * DAY).getUTCFullYear(), raw = [], years = [];
+    const year = new Date(day * DAY).getUTCFullYear();
+    let raw = [], years = [], used = null;
     for (let y = firstYear; y < year; y++) {
       const w = slice(s, sameDay(y, day), horizon + 1);
       if (w) { raw.push(w.slice(1).map((v) => now[0] + v - w[0])); years.push(y); }
     }
     if (raw.length < 8) return null;
+    const known = snowAt(snow, day, years), moved = known && adjustForSnow(raw, known.past, known.now, ridge);
+    if (moved) { raw = moved.paths; years = moved.keep.map((i) => years[i]); used = { index: known.now, month: known.month }; }
     const mean = Array.from({ length: horizon }, (_, k) => raw.reduce((a, p) => a + p[k], 0) / raw.length);
     const clip = (v) => Math.min(cap, Math.max(0, v));
-    return { now: now[0], years, mean: mean.map(clip), paths: raw.map((p) => p.map((v, k) => clip(mean[k] + factor * (v - mean[k])))) };
+    return { now: now[0], years, snow: used, mean: mean.map(clip), paths: raw.map((p) => p.map((v, k) => clip(mean[k] + factor * (v - mean[k])))) };
   }
 
   const chance = (paths, line) => paths.filter((p) => Math.min(...p) <= line).length / paths.length;
@@ -121,6 +163,6 @@
     return { d0: toDay(r.start), x: r.delta.map((d) => (d === null ? null : (v += d) * 100)) };
   }
 
-  const api = { toDay, toIso, sameDay, slice, ensemble, chance, requiredSaving, savingForRisk, cheapestPlan, calibrate, ledger, parseCsv, unpack };
+  const api = { toDay, toIso, sameDay, slice, snowAt, ensemble, chance, requiredSaving, savingForRisk, cheapestPlan, calibrate, ledger, parseCsv, unpack };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DRIE = api;
 })(this);

@@ -12,6 +12,7 @@ import pytest
 from drie.accounting import cheapest_plan, ledger, value
 from drie.plan import price_of_waiting, required_saving, saving_for_risk
 from drie.reservoir import Series, analog_paths, causal
+from drie.snow import RELEASE, Snow, adjust
 from drie.study import widen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,12 +85,52 @@ def test_live_values_never_depend_on_later_readings():
     assert full[500] == x[499]
 
 
+def snowpack(seed=3, last=2008):
+    """Six courses, 1990 on; some surveys missed, some late."""
+    rng, water = np.random.default_rng(seed), {}
+    for y in range(1990, last + 1):
+        wet = rng.uniform(0.2, 2)
+        for m in (2, 3, 4, 5):
+            for c in range(6):
+                if rng.random() > 0.15:
+                    seen = dt.date(y, m, 1).toordinal() + int(rng.integers(-4, 9))
+                    water.setdefault(y, {}).setdefault(m, {})[f"C{c}"] = (round(20 * wet * (1 + c / 5), 1), seen + RELEASE)
+    return Snow(water)
+
+
+def test_snow_never_uses_a_survey_before_it_is_known_or_a_later_year():
+    s, years = snowpack(), list(range(1990, 2008))
+    for day in range(dt.date(2008, 1, 1).toordinal(), dt.date(2008, 9, 30).toordinal(), 5):
+        cut = {y: {m: {c: v for c, v in got.items() if y < 2008 or v[1] <= day} for m, got in ms.items()} for y, ms in s.water.items()}
+        a, b = s.at(day, years), Snow(cut).at(day, years)
+        assert (a is None) == (b is None)
+        if a:
+            assert a[0] == b[0]
+            np.testing.assert_array_equal(a[1], b[1])
+    assert s.at(dt.date(2008, 2, 2).toordinal(), years) is None
+    assert s.at(dt.date(2008, 11, 1).toordinal(), years) is None
+
+
+def test_adjust_recovers_a_known_snow_effect():
+    snow = np.linspace(0.2, 2, 15)
+    paths = 500 + np.outer(snow, np.linspace(0, 100, 30))          # storage rises 100 per unit of snow by day 30
+    out = adjust(paths, snow, 0.5, ridge=0)
+    np.testing.assert_allclose(out, np.tile(500 + 0.5 * np.linspace(0, 100, 30), (15, 1)), atol=1e-6)
+    np.testing.assert_allclose(adjust(paths, snow, 0.5, ridge=1e12), paths, atol=1e-6)
+
+
+def test_a_missed_survey_does_not_look_like_a_dry_year():
+    water = {y: {4: {f"C{c}": (10.0 * (c + 1), 0) for c in range(5)}} for y in range(1990, 2009)}
+    del water[2008][4]["C4"]                                        # the snowiest course was not visited
+    assert Snow(water).index(2008, 4, 2008) == pytest.approx(1)
+
+
 NODE = r"""
 const D = require(process.argv[1]), q = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const s = { d0: D.toDay(q.start), x: q.x }, day = D.toDay(q.date);
-const e = D.ensemble(s, day, q.h, q.factor, q.cap, q.first), need = D.requiredSaving(e.paths, q.line, 0);
+const e = D.ensemble(s, day, q.h, q.factor, q.cap, q.first, q.snow), need = D.requiredSaving(e.paths, q.line, 0);
 const csv = D.parseCsv("date,storage\n2024-01-01,10\n2024-01-08,17\n2024-02-31,5\n");
-console.log(JSON.stringify({ paths: e.paths, chance: D.chance(e.paths, q.line), need,
+console.log(JSON.stringify({ paths: e.paths, snow: e.snow, years: e.years, chance: D.chance(e.paths, q.line), need,
   waits: [0, 14, 30].map((d) => D.savingForRisk(D.requiredSaving(e.paths, q.line, d), 0.1)).map((v) => Number.isFinite(v) ? v : null),
   best: D.cheapestPlan(need, q.h, 1, 5000), ledger: D.ledger(s, 2007, 0, 12, q.first),
   cal: [0, 0.1, 0.35, 1].map((p) => D.calibrate([[0.1, 0.3, 0.5], [0.05, 0.2, 0.6]], p)), csv,
@@ -98,14 +139,19 @@ console.log(JSON.stringify({ paths: e.paths, chance: D.chance(e.paths, q.line), 
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+@pytest.mark.parametrize("use_snow", [False, True])
 @pytest.mark.parametrize("date", ["2008-02-29", "2008-05-01"])
-def test_browser_engine_gives_the_same_numbers_as_python(date):
-    s = lake()
+def test_browser_engine_gives_the_same_numbers_as_python(date, use_snow):
+    s, snow = lake(), snowpack() if use_snow else None
     t, h, line, factor = dt.date.fromisoformat(date).toordinal(), 120, 0.42 * CAP, 0.75
-    q = {"start": "1990-01-01", "x": s.x.tolist(), "date": date, "h": h, "line": line, "cap": CAP, "factor": factor, "first": 1990}
+    q = {"start": "1990-01-01", "x": s.x.tolist(), "date": date, "h": h, "line": line, "cap": CAP, "factor": factor, "first": 1990,
+         "snow": snow.pack() if snow else None}
     run = subprocess.run(["node", "-e", NODE, str(ROOT / "docs" / "engine.js")], input=json.dumps(q), capture_output=True, text=True, check=True)
     js = json.loads(run.stdout)
-    paths = widen(analog_paths(s, t, h, list(range(1990, 2008))), factor, CAP)
+    paths = widen(analog_paths(s, t, h, list(range(1990, 2008)), snow), factor, CAP)
+    assert (js["snow"] is not None) == use_snow
+    if snow:
+        assert js["snow"]["index"] == pytest.approx(snow.at(t, [])[0])
     need = required_saving(paths, line)
     np.testing.assert_allclose(js["paths"], paths, atol=1e-8)
     assert js["chance"] == pytest.approx((paths.min(axis=1) <= line).mean())
