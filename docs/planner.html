@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Water.DRIE: reservoir savings planner</title>
 <style>
-  :root { color-scheme:light; --page:#f4f5f6; --card:#fff; --ink:#191919; --muted:#5c5c5c; --line:#d9dcdf; --s1:#257de0; --s2:#f47230; --band:#257de026; --field:#fff; }
-  @media (prefers-color-scheme:dark) { :root { color-scheme:dark; --page:#111; --card:#191919; --ink:#efefef; --muted:#a6a6a6; --line:#3a3a3a; --s1:#338ced; --s2:#e76624; --band:#338ced33; --field:#222; } }
+  :root { color-scheme:light; --page:#f1dfc2; --card:#fbf3e4; --ink:#20262b; --muted:#5f5648; --line:#d8bf97; --s1:#0f6fb8; --s2:#a83218; --band:#0f6fb82e; --field:#fffaf0; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--page); color:var(--ink); }
   main { max-width:1040px; margin:0 auto; padding:24px 16px 60px; }
-  h1 { font-size:28px; line-height:1.2; margin:0 0 6px; } h2 { font-size:19px; margin:0 0 6px; }
+  h1 { font-size:clamp(30px,5vw,52px); letter-spacing:-.03em; line-height:1.05; margin:0 0 6px; } h2 { font-size:19px; margin:0 0 6px; }
   p { margin:6px 0 10px; } .muted { color:var(--muted); font-size:14px; }
   section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-top:14px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; align-items:end; }
@@ -29,6 +28,7 @@
 </head>
 <body>
 <main>
+  <p><a href="./">Back to the lake</a></p>
   <h1>How much water must we save, and by when?</h1>
   <p>Pick a reservoir and a line it must not cross. The planner replays every earlier year from the same date, corrects for this year's snow, then works out the daily saving that keeps the lake above the line.</p>
 
@@ -95,7 +95,7 @@
   </section>
   </div>
 
-  <p class="muted">Storage and snow data: California Data Exchange Center. This is a planning aid built on past storage and snow surveys; it knows nothing about weather forecasts or changed operating rules. <a href="https://github.com/Siddhantdamre/Water.DRIE">Method, tests and limits</a> · <a href="index.html">Earlier synthetic-data audit</a></p>
+  <p class="muted">Storage and snow data: California Data Exchange Center. This is a planning aid built on past storage and snow surveys; it knows nothing about weather forecasts or changed operating rules. <a href="https://github.com/Siddhantdamre/Water.DRIE">Method, tests and limits</a></p>
 </main>
 <script src="planner_data.js"></script>
 <script src="engine.js"></script>

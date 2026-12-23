@@ -1,138 +1,134 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Water.DRIE: dry-up model audit</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water.DRIE: keep the lake alive</title>
+<meta name="description" content="A real reservoir in a real drought. Choose how much water to save each day and see how many past years would have kept the lake above the danger line.">
+<meta property="og:title" content="Water.DRIE: keep the lake alive">
+<meta property="og:image" content="https://siddhantdamre.github.io/Water.DRIE/media/lake.jpg">
 <style>
-  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#f6f8fa; --dry:#bc4c00; --wet:#0969da; --bad:#cf222e; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:1000px; margin:0 auto; padding:28px 18px 60px; }
-  h1 { font-size:30px; margin:0 0 6px; } h2 { font-size:20px; margin:0 0 8px; }
-  p { color:var(--muted); margin:6px 0 12px; }
-  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin-top:16px; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
-  .kpi { border:1px solid var(--line); border-radius:8px; padding:12px; }
-  .kpi b { display:block; font-size:26px; } .kpi span { color:var(--muted); font-size:14px; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:760px){ .row { grid-template-columns:1fr; } }
-  label { display:block; font-size:14px; margin-top:8px; } input[type=range] { width:100%; }
-  .out { display:grid; grid-template-columns:1fr auto; gap:6px 12px; font-size:15px; }
-  .tag { font-weight:700; } .dry { color:var(--dry); } .wet { color:var(--wet); } .bad { color:var(--bad); }
-  canvas { width:100%; max-width:420px; aspect-ratio:1; border:1px solid var(--line); border-radius:6px; image-rendering:pixelated; }
-  table { border-collapse:collapse; width:100%; font-size:14px; } td,th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
-  pre { background:#0d1117; color:#e6edf3; padding:12px; border-radius:6px; overflow:auto; font-size:13px; }
-  .legend span { display:inline-block; width:12px; height:12px; vertical-align:middle; margin:0 4px 0 12px; border-radius:2px; }
+:root{color-scheme:light;--sand:#f1dfc2;--ink:#20262b;--mut:#5f5648;--rock:#c9925f;--ring:#ead2ad;--water:#0f6fb8;--dry:#a83218;--card:#fbf3e4;--line:#d8bf97}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+a{color:#0b5a97}h1,h2{letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}h1{font-size:clamp(34px,min(5.6vw,8svh),72px);font-weight:760}h2{font-size:clamp(28px,4vw,46px)}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+#stage{min-height:100svh;display:flex;flex-direction:column}
+.head{padding:20px clamp(18px,4vw,56px) 0}.bar{display:flex;justify-content:space-between;margin-bottom:clamp(10px,2.4vh,26px);font-size:16px}
+.sub{max-width:760px;margin:10px 0 0;color:#453d31}
+.panel{display:grid;grid-template-columns:minmax(260px,1.5fr) auto auto auto;gap:12px 26px;align-items:end;padding:14px clamp(18px,4vw,56px)}
+.panel label{display:grid;gap:4px;font-size:15px;color:var(--mut)}.panel b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--water);height:30px;margin:0}
+select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%}
+.go{background:var(--water);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:700;cursor:pointer}.go:hover{background:#0a5a98}
+.told{display:flex;gap:8px 30px;flex-wrap:wrap;align-items:center;padding:0 clamp(18px,4vw,56px) 12px}
+.told strong{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.told p{margin:0;max-width:640px;min-height:3em;flex:1 1 320px}
+#lake{flex:1 1 300px;height:300px;min-height:300px;width:100%;display:block}
+section{padding:clamp(64px,10vh,120px) clamp(18px,4vw,56px);max-width:1200px;margin:auto}section>p{max-width:700px;color:#453d31}
+#wait{display:grid;gap:10px;margin-top:26px}.w{display:grid;grid-template-columns:110px 1fr 210px;gap:14px;align-items:center}.w div{background:var(--ring);border-radius:8px;overflow:hidden}.w i{display:block;background:var(--water);border-radius:8px;height:40px}.w span{font-size:16px;line-height:1.3}
+.w.late i{background:var(--dry)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;margin-top:20px}th{color:var(--mut);font-weight:500;font-size:15px}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.me td{font-weight:700}
+.btn{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:12px 24px;font-weight:650}
+footer{padding:36px clamp(18px,4vw,56px);border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+@media(max-width:860px){.panel{grid-template-columns:1fr 1fr}.panel label:first-child{grid-column:1/-1}.go{grid-column:1/-1}.head{order:0}#lake{order:1;flex-basis:250px;height:250px;min-height:250px;margin-top:8px}.told{order:2;padding-top:12px;padding-bottom:0}.told p{min-height:4.5em}.panel{order:3}.sub{font-size:16px;line-height:1.4}.w{grid-template-columns:86px 1fr;gap:4px 12px}.w span{grid-column:2}}
 </style>
 </head>
 <body>
-<main>
-  <p><a href="planner.html"><b>New: the reservoir savings planner, on real data</b></a></p>
-  <h1>Water.DRIE: what the dry-up model actually learned</h1>
-  <p>The labels in this project are synthetic: a water body is "drying up" when rainfall &lt; 30 mm, evaporation &gt; 3 mm and soil moisture &lt; 0.4. Because the rule is known, every model can be graded against it on fresh points, not only on a 200-row test split. All numbers below come from <code>docs/results.json</code>, written by <code>python bench.py</code>.</p>
+<div id="stage">
+  <div class="head">
+    <div class="bar"><b>Water.DRIE</b><a href="https://github.com/Siddhantdamre/Water.DRIE">Code on GitHub</a></div>
+    <h1 id="title"></h1><p class="sub" id="sub"></p>
+  </div>
+  <div class="panel">
+    <label><span>Water saved each day: <b id="amount"></b></span><input id="save" type="range" min="0" step="1" value="0"></label>
+    <label>Start saving<select id="start"><option value="0">today</option><option value="30">in 30 days</option><option value="60">in 60 days</option></select></label>
+    <label>Lake<select id="lakeName"></select></label>
+    <button class="go" id="go">Run the summer</button>
+  </div>
+  <div class="told"><strong id="count"></strong><p id="says" aria-live="polite"></p></div>
+  <canvas id="lake" role="img" aria-label="One column of water for each past year. Columns that fall below the dashed line turn red."></canvas>
+</div>
 
-  <section>
-    <h2>Headline</h2>
-    <div class="kpis" id="kpis"><div class="kpi"><span>loading results.json...</span></div></div>
-  </section>
+<section>
+  <h2>Every week you wait costs water</h2>
+  <p>Water needed each day so that nine in ten replayed years stay above the line, by the day saving starts. One acre-foot is about 1.2 million litres.</p>
+  <div id="wait"></div>
+</section>
+<section>
+  <h2>Can you trust it?</h2>
+  <p>I tested the forecast on 12 California reservoirs, every week from 2010 to 2026, using only what was known on each day. The score is the average squared error of the stated chance. Lower is better.</p>
+  <div class="scroll"><table id="score"></table></div>
+  <p>Boosted trees tie it at 60 and 90 days. The savings plans are careful rather than cheap: those that promised 90% held in 94 to 96% of cases, but asked for about four times the water that hindsight says was needed.</p>
+</section>
+<section>
+  <h2>Your lake, your numbers</h2>
+  <p>The full planner covers all 12 reservoirs. It also takes your own storage records, which never leave your browser, and compares the cost of saving with the cost of running short.</p>
+  <a class="btn" href="planner.html">Open the planner</a>
+</section>
+<footer>Storage and snow data: California Data Exchange Center. The method uses past storage and mountain snow only. It knows nothing about weather forecasts or new operating rules, and is a planning aid. <a href="audit.html">Earlier work on simulated data</a></footer>
 
-  <section>
-    <h2>Try it: true rule vs logistic regression vs depth-3 tree</h2>
-    <div class="row">
-      <div>
-        <label>Rainfall (mm): <b id="v0"></b><input id="s0" type="range" min="0" max="100" step="0.5" value="20"></label>
-        <label>Temperature (°C): <b id="v1"></b><input id="s1" type="range" min="10" max="40" step="0.5" value="25"></label>
-        <label>Evaporation (mm): <b id="v2"></b><input id="s2" type="range" min="0" max="10" step="0.1" value="4"></label>
-        <label>Soil moisture (0-1): <b id="v3"></b><input id="s3" type="range" min="0" max="1" step="0.01" value="0.3"></label>
-        <label>NDWI (0-1): <b id="v4"></b><input id="s4" type="range" min="0" max="1" step="0.01" value="0.5"></label>
-        <div class="out" style="margin-top:14px">
-          <span>True rule (how labels were made)</span><span id="oTrue" class="tag"></span>
-          <span>Logistic regression (the script's classifier)</span><span id="oLr" class="tag"></span>
-          <span>Depth-3 decision tree</span><span id="oTree" class="tag"></span>
-        </div>
-      </div>
-      <div>
-        <canvas id="map" width="200" height="200"></canvas>
-        <p class="legend">x: rainfall 0-100 mm, y: soil moisture 0-1, other inputs from the sliders.<br>
-          <span style="background:#ffd8b5"></span>dry, both agree <span style="background:#ddf4ff"></span>not dry, both agree <span style="background:var(--bad)"></span>logistic regression disagrees with the rule <span style="background:#000"></span>your point</p>
-      </div>
-    </div>
-  </section>
+<script src="planner_data.js"></script>
+<script src="engine.js"></script>
+<script type="module">
+import { LAKES, scene, outcome } from './lake.mjs';
+const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, D = DRIE;
+const num = (v) => Math.round(v).toLocaleString('en-US'), nice = (d) => new Date(d * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+LAKES.forEach((l, i) => $('lakeName').add(new Option(l.label, i)));
+const cv = $('lake'), g = cv.getContext('2d');
+let S, day = 0, running = false, last = 0, W, H, level = [];
+const save = () => +$('save').value, delay = () => +$('start').value;
 
-  <section>
-    <h2>All results</h2>
-    <table id="tbl"><tbody></tbody></table>
-    <p>Tree learned (it rediscovers the thresholds 30 / 0.4 / 3 from the SMOTE-balanced training rows):</p>
-    <pre id="rules"></pre>
-  </section>
-
-  <section>
-    <h2>Limitations</h2>
-    <p>Everything here is synthetic. The data comes from uniform random draws and the labels from a fixed rule, so a perfect score shows that the pipeline works, not that it predicts real droughts. The regression target, which the app labels "days to dry up", is <code>rainfall / (evaporation + 1) × (1 + soil moisture)</code>; it has no time unit. Temperature and NDWI play no part in either label. Real water-balance or satellite data would be the next step.</p>
-  </section>
-</main>
-<script>
-const $ = (id) => document.getElementById(id);
-const pct = (x) => (100 * x).toFixed(1) + "%";
-const trueDry = (x) => x[0] < 30 && x[2] > 3 && x[3] < 0.4;
-let M = null;
-function lrProb(x) {
-  let z = M.lr.intercept;
-  for (let i = 0; i < 5; i++) z += M.lr.coef[i] * (x[i] - M.lr.mean[i]) / M.lr.scale[i];
-  return 1 / (1 + Math.exp(-z));
+function choose() {
+  S = scene(D, DRIE_DATA, LAKES[$('lakeName').value]);
+  $('title').textContent = `Keep ${S.name} alive.`;
+  $('sub').textContent = `It is ${nice(S.day)}, in a drought. Each column is a past year, replayed from today's level for ${S.days} days. The dashed line is ${S.why}. Save enough water to keep the columns above it.`;
+  $('save').max = Math.ceil(S.top / 100) * 100; $('save').step = 50; $('save').value = 0; $('start').value = 0;
+  level = S.paths.map(() => S.now); waits(); begin();
 }
-function treeDry(x) {
-  const t = M.tree; let n = 0;
-  while (t.left[n] !== -1) n = x[t.feature[n]] <= t.threshold[n] ? t.left[n] : t.right[n];
-  const v = t.value[n]; return v[1] > v[0];
+function begin() { day = calm ? S.days : 0; running = !calm; tell(); }
+function tell() {
+  const o = outcome(S, save(), delay(), Math.floor(day)), n = S.paths.length, kept = n - o.lost;
+  $('amount').textContent = `${num(save())} acre-feet`;
+  $('count').textContent = `${kept} of ${n} years safe`; $('count').style.color = kept / n >= .9 ? 'var(--water)' : 'var(--dry)';
+  $('go').textContent = running ? 'Skip to the end' : 'Run the summer';
+  if (day < S.days) { $('says').textContent = `${nice(S.day + Math.floor(day))}.`; return; }
+  const real = !S.real ? '' : S.crossed ? ` In reality the lake fell below the line on ${nice(S.crossed)}.` : ' In reality the lake stayed above the line. The forecast was too gloomy here. Water managers were also cutting deliveries that year.';
+  $('says').textContent = (save() === 0 ? 'That is what happens if nobody acts. Now raise the saving.' : kept / n >= .9 ? 'Nine in ten years are safe. That is the plan this tool would suggest.' : 'Not enough yet. Save more, or start sooner.') + real;
 }
-const word = (d) => d ? '<span class="dry">dry</span>' : '<span class="wet">not dry</span>';
-function read() { return [0,1,2,3,4].map(i => +$("s" + i).value); }
-function draw() {
-  const x = read();
-  [0,1,2,3,4].forEach(i => $("v" + i).textContent = x[i]);
-  if (!M) return;
-  const p = lrProb(x), t = trueDry(x);
-  $("oTrue").innerHTML = word(t);
-  $("oLr").innerHTML = word(p >= 0.5) + ` (p=${p.toFixed(2)})` + ((p >= 0.5) !== t ? ' <span class="bad">wrong</span>' : "");
-  $("oTree").innerHTML = word(treeDry(x)) + (treeDry(x) !== t ? ' <span class="bad">wrong</span>' : "");
-  const c = $("map"), g = c.getContext("2d"), W = c.width, img = g.createImageData(W, W);
-  for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
-    const q = x.slice(); q[0] = (i + 0.5) / W * 100; q[3] = 1 - (j + 0.5) / W;
-    const tr = trueDry(q), lr = lrProb(q) >= 0.5;
-    const col = tr !== lr ? [207,34,46] : tr ? [255,216,181] : [221,244,255];
-    img.data.set([...col, 255], 4 * (j * W + i));
+function paint(t) {
+  requestAnimationFrame(paint); const dt = Math.min(1000, t - last); last = t;
+  if (running) { const was = Math.floor(day); day = Math.min(S.days, day + dt / 1000 * S.days / 8); if (day >= S.days) running = false; if (Math.floor(day) !== was || !running) tell(); }
+  const b = cv.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return;
+  const o = outcome(S, save(), delay(), Math.floor(day)), n = level.length, w = W / n, ease = calm ? 1 : 1 - Math.exp(-dt / 130);
+  const top = Math.max(S.now, S.line) * 1.28, y = (v) => H - H * Math.min(1, v / top);
+  g.fillStyle = '#c9925f'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f1dfc2'; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0);                             // the far shore
+  for (let x = W; x >= -20; x -= 20) g.lineTo(x, H * .07 + Math.sin(x / 90) * H * .018 + Math.sin(x / 37) * H * .012); g.fill();
+  g.fillStyle = '#ead2ad'; g.fillRect(0, y(S.now), W, H - y(S.now));                                   // bare bank where water stood
+  for (let i = 0; i < n; i++) {
+    level[i] += (o.level[i] - level[i]) * ease; const x = i * w, yy = y(level[i]), lost = o.gone[i];
+    const wave = (u) => calm ? 0 : Math.sin(u / 26 + t / 700) * 2.2 + Math.sin(u / 11 - t / 900) * 1.1;
+    const f = g.createLinearGradient(0, yy, 0, H); f.addColorStop(0, lost ? '#c4482a' : '#2a93dc'); f.addColorStop(1, lost ? '#7d2412' : '#084a80');
+    g.fillStyle = f; g.beginPath(); g.moveTo(x + .75, H); for (let u = x + .75; u < x + w - .75; u += 5) g.lineTo(u, yy + wave(u)); g.lineTo(x + w - .75, yy + wave(x + w)); g.lineTo(x + w - .75, H); g.fill();
   }
-  g.putImageData(img, 0, 0);
-  g.fillStyle = "#000"; g.beginPath(); g.arc(x[0] / 100 * W, (1 - x[3]) * W, 4, 0, 7); g.fill();
+  g.strokeStyle = '#20262b'; g.lineWidth = 2.5; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(0, y(S.line)); g.lineTo(W, y(S.line)); g.stroke(); g.setLineDash([]);
+  const pad = Math.max(18, W * .04), tag = (s, yy, fill) => { g.font = '600 15px system-ui'; const tw = g.measureText(s).width; g.fillStyle = fill; g.beginPath(); g.roundRect(pad - 9, yy - 30, tw + 18, 24, 6); g.fill(); g.fillStyle = '#20262b'; g.textAlign = 'left'; g.fillText(s, pad, yy - 12.5); };
+  tag(`Level on ${nice(S.day)}`, y(S.now), '#f1dfc2'); tag('Do not go below', y(S.line), '#fbf3e4');
+  const years = w > 28; if (years) { g.font = '14px system-ui'; g.fillStyle = '#ffffff'; g.textAlign = 'center'; S.years.forEach((v, i) => g.fillText(w > 44 ? v : `’${String(v).slice(2)}`, i * w + w / 2, H - 12)); }
 }
-for (let i = 0; i < 5; i++) $("s" + i).addEventListener("input", draw);
-draw();
-Promise.all([fetch("model.json").then(r => r.json()), fetch("results.json").then(r => r.json())])
-  .then(([m, R]) => {
-    M = m; draw();
-    const reg = R.regression, cls = R.classification, al = R.alignment_check;
-    $("kpis").innerHTML = [
-      [pct(reg.misaligned_training_rows), "of the time-to-dry model's training rows carry another row's label (SMOTE + np.repeat)"],
-      [`${reg.script_test_r2.toFixed(2)} → ${reg.fixed_test_r2.toFixed(2)}`, "test R² of the time-to-dry model, as written → labels re-aligned"],
-      [`p = ${al.script_training_pairs.p_value.toFixed(2)}`, "the script's training pairs vs 19 shuffled-label copies: no better than shuffled"],
-      [`${pct(cls.lr_on_grid.accuracy)} → ${pct(cls.tree_on_grid.accuracy)}`, `agreement with the true rule on ${R.grid_points.toLocaleString()} fresh points: logistic regression → depth-3 tree (always "not dry" scores ${pct(cls.always_wet_on_grid.accuracy)})`],
-    ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
-    const rows = [
-      ["Time-to-dry model, as written: test R²", reg.script_test_r2.toFixed(3)],
-      ["Time-to-dry model, labels re-aligned: test R² / fresh-point R²", `${reg.fixed_test_r2.toFixed(3)} / ${reg.fixed_grid_r2.toFixed(3)}`],
-      ["Alignment check, script's pairs: CV R² vs best shuffled", `${al.script_training_pairs.observed_r2.toFixed(3)} vs ${al.script_training_pairs.null_r2_max.toFixed(3)} (p=${al.script_training_pairs.p_value.toFixed(2)})`],
-      ["Alignment check, re-aligned pairs: CV R² vs best shuffled", `${al.fixed_training_pairs.observed_r2.toFixed(3)} vs ${al.fixed_training_pairs.null_r2_max.toFixed(3)} (p=${al.fixed_training_pairs.p_value.toFixed(2)}, the minimum possible with 19 shuffles)`],
-      ["Logistic regression, report the app shows (its own SMOTE training rows): accuracy", pct(cls.script_report_on_training_rows.accuracy)],
-      ["Logistic regression, test split: accuracy / balanced accuracy / dry recall", `${pct(cls.script_lr_on_test.accuracy)} / ${pct(cls.script_lr_on_test.balanced_accuracy)} / ${pct(cls.script_lr_on_test.recall_dry)}`],
-      ["Logistic regression, fresh points: accuracy / balanced accuracy / dry recall", `${pct(cls.lr_on_grid.accuracy)} / ${pct(cls.lr_on_grid.balanced_accuracy)} / ${pct(cls.lr_on_grid.recall_dry)}`],
-      ["Depth-3 tree, fresh points: accuracy / balanced accuracy / dry recall", `${pct(cls.tree_on_grid.accuracy)} / ${pct(cls.tree_on_grid.balanced_accuracy)} / ${pct(cls.tree_on_grid.recall_dry)}`],
-      ['Always "not dry", fresh points: accuracy / balanced accuracy', `${pct(cls.always_wet_on_grid.accuracy)} / ${pct(cls.always_wet_on_grid.balanced_accuracy)}`],
-    ];
-    $("tbl").querySelector("tbody").innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
-    $("rules").textContent = cls.tree_rules;
-  })
-  .catch(() => { $("kpis").innerHTML = '<div class="kpi"><span>Could not load results.json. Serve the folder: <code>python -m http.server -d docs 8000</code></span></div>'; });
+function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+function waits() {
+  const rows = [0, 7, 14, 30, 60].map((d) => [d, D.savingForRisk(D.requiredSaving(S.paths, S.line, d), .1)]), max = Math.max(...rows.map((r) => r[1]).filter(Number.isFinite));
+  $('wait').replaceChildren(...rows.map(([d, c]) => { const r = document.createElement('div'), late = !Number.isFinite(c); r.className = 'w' + (late ? ' late' : '');
+    r.innerHTML = `<b>${d ? `In ${d} days` : 'Today'}</b><div><i style="width:${late ? 100 : 100 * c / max}%"></i></div><span>${late ? 'Too late. Some years are already below the line' : `${num(c)} acre-feet a day`}</span>`; return r; }));
+}
+$('save').oninput = () => { day = S.days; running = false; tell(); };
+$('start').onchange = () => { day = S.days; running = false; tell(); };
+$('lakeName').onchange = choose; $('go').onclick = () => { if (running) { day = S.days; running = false; tell(); } else begin(); };
+new ResizeObserver(size).observe(cv); size(); choose(); requestAnimationFrame((t) => { last = t; paint(t); });
+
+const r = (await fetch('results_reservoir.json').then((x) => x.json())).california.results, hs = ['30d', '60d', '90d', '180d'];
+const brier = (h, m) => { const v = r[h].methods[m]; return typeof v === 'number' ? v : v.brier; };
+$('score').innerHTML = `<thead><tr><th>Method</th>${hs.map((h) => `<th class="n">${h.slice(0, -1)} days ahead</th>`).join('')}</tr></thead><tbody>` + [['water_drie', 'Water.DRIE'], ['boosted_trees', 'Boosted trees'], ['logistic', 'Logistic regression'], ['average_change', 'Usual change for the season'], ['trend', 'Last 30 days continued']]
+  .map(([k, n]) => `<tr${k === 'water_drie' ? ' class="me"' : ''}><td>${n}</td>${hs.map((h) => `<td class="n">${brier(h, k).toFixed(3)}</td>`).join('')}</tr>`).join('') + '</tbody>';
 </script>
-</body>
-</html>
+</body></html>
